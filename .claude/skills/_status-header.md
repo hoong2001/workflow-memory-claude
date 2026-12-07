@@ -46,8 +46,7 @@ comes after:
   the Answers table); a copy would drift.
 - **Deleted when the document turns `Done`** — a closed document has nothing to resume.
 - For plans, the hook copies the text after `You now —` (up to ` · Next —`) into the You now column and the
-  text after `Next —` into the Next column of `project-memory/project-memory-status.md` (and its
-  vault mirror), so keep the order `You now — … · Next — …` with `Next —` last on the line.
+  text after `Next —` into the Next column of `project-memory/project-memory-status.md`, so keep the order `You now — … · Next — …` with `Next —` last on the line.
 
 ## Values — plans
 

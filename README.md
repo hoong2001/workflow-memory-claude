@@ -51,7 +51,7 @@ project-memory/                        the project's own memory — plain folder
 ├── hooks/
 │   ├── block-secrets.mjs              PreToolUse guard: denies credentials written into docs (Node, any OS)
 │   ├── project-memory-english-check.mjs  PreToolUse: denies a write that adds Chinese characters to a project-memory .md file (references/ and tasks/ are exempt)
-│   ├── project-memory-status.mjs      PostToolUse: rebuilds project-memory/project-memory-status.md on each plan write (+ vault board if configured); flags a Resume line it cannot read
+│   ├── project-memory-status.mjs      PostToolUse: rebuilds project-memory/project-memory-status.md on each plan write; flags a Resume line it cannot read
 │   ├── connstr-check.mjs              PostToolUse: rejects a Web.config / App.config connectionString off the house format
 │   ├── nlog-check.mjs                 PostToolUse: rejects an NLog.config that differs from nlog-template.config beyond its six per-project variable values
 │   ├── sql-comment-check.mjs          PostToolUse: rejects a SQL line comment that ends a C# string literal in a Repositories/*.cs file (it would comment out what is appended after it)

@@ -26,14 +26,6 @@
  * The file is rewritten only when its content changes, and it carries no timestamp, so a
  * write that leaves every header as it was produces no git diff.
  *
- * Optional cross-project mirror: when this machine has a vault path configured (the
- * ~/.claude/progress-vault.json, { "vaultPath": "..." }), the same render() output is
- * also written to <vault>/Project Progress/<project>/_plans.md (plus frontmatter, plan links
- * as file:/// URLs), and <vault>/Project Progress/_Live plans.md is rebuilt by copying every
- * project's table block verbatim under a heading per project. One table format, owned by
- * render() and TABLE_FORMAT — the board has none of its own. Plain Markdown, so Obsidian is
- * optional. No config → skipped silently.
- *
  * Fails OPEN: any error exits 0. A broken status view must never block a write.
  *
  * The table is a contract: the optional mods-plan-status plugin (hoong2001/workflow-memory-mods,
@@ -44,9 +36,8 @@
  * whose parse.ts reads it; the plugin refuses a marker it does not know instead of misreading the rows.
  */
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { homedir } from 'node:os';
-import { basename, dirname, join } from 'node:path';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const BACKSLASH = String.fromCharCode(92);
@@ -146,8 +137,7 @@ function livePlans(plans) {
     .sort((a, b) => (a.updated || '0').localeCompare(b.updated || '0'));
 }
 
-// linkBase prefixes each plan link: '' inside the project, a file:/// URL in the vault copy.
-function render(plans, linkBase = '') {
+function render(plans) {
   const live = livePlans(plans);
 
   const out = [
@@ -170,7 +160,7 @@ function render(plans, linkBase = '') {
     out.push('Oldest first — the most-forgotten plan floats to the top.', '');
     out.push('| Module | Plan | Status | Detail | You now | Next | Updated |', '|---|---|---|---|---|---|---|');
     for (const p of live) {
-      out.push(`| ${cell(p.module)} | [${cell(p.file)}](${linkBase}${p.link}) | ${cell(p.status)} | ${cell(p.detail)} | ${cell(p.youNow)} | ${cell(p.next)} | ${p.updated} |`);
+      out.push(`| ${cell(p.module)} | [${cell(p.file)}](${p.link}) | ${cell(p.status)} | ${cell(p.detail)} | ${cell(p.youNow)} | ${cell(p.next)} | ${p.updated} |`);
     }
   }
 
@@ -186,89 +176,6 @@ function writeIfChanged(file, content) {
 function regenerate() {
   const plans = collect();
   writeIfChanged(OUTPUT, render(plans));
-  mirrorToVault(plans);
-}
-
-// ---------- optional cross-project mirror (Obsidian vault or any plain folder) ----------
-
-// Opt-in per machine. No config → no-op, so a teammate without a vault never notices this exists.
-const VAULT_CONFIG = join(homedir(), '.claude', 'progress-vault.json');
-const PROJECT = basename(ROOT);
-const NOTE_NAME = '_plans.md';
-
-function vaultPath() {
-  if (!existsSync(VAULT_CONFIG)) return null;
-  const path = JSON.parse(readFileSync(VAULT_CONFIG, 'utf8')).vaultPath;
-  return path && !path.includes('<') ? path : null; // skip the example placeholder
-}
-
-function mirrorToVault(plans) {
-  const vault = vaultPath();
-  if (!vault || !existsSync(vault)) return;
-  const board = join(vault, 'Project Progress');
-  const live = livePlans(plans);
-  const dir = normalize(join(ROOT, 'project-memory'));
-  const linkBase = 'file://' + (dir.startsWith('/') ? '' : '/') + encodeURI(dir) + '/';
-
-  // Same render() as the in-project file — one table format to maintain — plus frontmatter.
-  const note = [
-    '---',
-    'type: plan-status',
-    `project: ${PROJECT}`,
-    `live_plans: ${live.length}`,
-    `oldest_update: ${live.length ? live[0].updated || '-' : ''}`,
-    `path: "${normalize(ROOT)}"`,
-    '---',
-    '',
-    render(plans, linkBase),
-  ].join('\n');
-  mkdirSync(join(board, PROJECT), { recursive: true });
-  writeIfChanged(join(board, PROJECT, NOTE_NAME), note);
-  rebuildBoardIndex(board);
-}
-
-// The board copies each project's table block verbatim (from the TABLE_FORMAT marker down),
-// so it never has its own format. Projects are ordered by their oldest live plan.
-// ponytail: full rebuild from every project's note, last writer wins. Two projects writing in
-// the same instant can drop one's newest rows until its next plan write; add a lock if that bites.
-function rebuildBoardIndex(board) {
-  const live = [];
-  const clear = [];
-  for (const project of listDirs(board)) {
-    const file = join(board, project, NOTE_NAME);
-    if (!existsSync(file)) continue;
-    const text = readFileSync(file, 'utf8');
-    const count = Number((/^live_plans: (\d+)$/m.exec(text) || [])[1] || 0);
-    if (count === 0) {
-      clear.push(project);
-      continue;
-    }
-    const lines = text.split(/\r?\n/);
-    // Any table version: the block is copied verbatim, so a project not yet synced to this
-    // format still shows on the board.
-    const start = lines.findIndex((l) => /^<!-- plan-status-table v\d+ -->$/.test(l));
-    if (start < 0) continue;
-    live.push({
-      project,
-      count,
-      oldest: (/^oldest_update: (.*)$/m.exec(text) || [])[1] || '',
-      block: lines.slice(start).join('\n').trim(),
-    });
-  }
-  const key = (o) => (o === '-' ? '0' : o); // '-' = an undated plan, the most forgotten
-  live.sort((a, b) => key(a.oldest).localeCompare(key(b.oldest)));
-
-  const out = [
-    '# Live plans — all projects',
-    '',
-    '> Generated by each project\'s `project-memory-status.mjs` hook — do not edit. Each table is',
-    '> that project\'s `project-memory-status.md` table; the project with the oldest plan comes first.',
-    '',
-  ];
-  for (const p of live) out.push(`## ${p.project} — ${p.count} plan(s) not Done`, '', p.block, '');
-  if (live.length === 0) out.push('Nothing live in any project.', '');
-  out.push('## Clear — nothing live', '', clear.length ? clear.join(' · ') : '—', '');
-  writeIfChanged(join(board, '_Live plans.md'), out.join('\n'));
 }
 
 // ---------- hook mode (PostToolUse, stdin) ----------
