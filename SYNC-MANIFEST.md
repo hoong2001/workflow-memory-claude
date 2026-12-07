@@ -12,7 +12,7 @@ Sync pulls the master by **git clone** — no machine-specific folder path to ma
 |---|---|
 | Repo | `https://github.com/hoong2001/workflow-memory-claude.git` (public — anonymous clone) |
 | Branch | `main` |
-| Version | `18.17.0` |
+| Version | `19.0.0` |
 
 Override by editing this block, or by giving the skill a different URL/branch when it asks.
 A **local master path** is the fallback only — for working offline or testing an unpushed
@@ -132,6 +132,8 @@ content untouched. A rule that gained `paths:` frontmatter loses its `@import` l
 | `.claude/skills/mods-context-panel/` | nothing — delete it |
 | `.claude/skills/mods-toggle-band/` | nothing — delete it |
 | `.claude/skills/wp-sql-query-design/` | merged into `.claude/skills/wp-database-design/` — the query rules now live in its `references/query-design.md` and `references/rewrites-that-buy-nothing.md` |
+| `.claude/skills/wp-obsidian-start/` | nothing — delete it; not everyone uses Obsidian, so the skill is personal now. A user who wants it keeps their own copy under `~/.claude/skills/` |
+| `.claude/skills/wp-obsidian-progress-log/` | nothing — delete it, same reason. Its vault path now comes only from `~/.claude/progress-vault.json`; a target's `references/vault-path.local.json` goes with the folder, so copy its `vaultPath` there first if that file does not exist yet |
 
 ### `workspace-*` → `wp-*` skill prefix
 
@@ -150,8 +152,8 @@ content untouched. A rule that gained `paths:` frontmatter loses its `@import` l
 | `.claude/skills/workspace-aspnet-mvc-frontend-standards/` | `.claude/skills/wp-aspnet-mvc-frontend-standards/` |
 | `.claude/skills/workspace-concrete-repository-pattern/` | `.claude/skills/wp-repository-unitofwork-pattern/` |
 | `.claude/skills/workspace-update-from-master/` | `.claude/skills/wp-update-from-master/` |
-| `.claude/skills/workspace-obsidian-start/` | `.claude/skills/wp-obsidian-start/` |
-| `.claude/skills/workspace-obsidian-progress-log/` | `.claude/skills/wp-obsidian-progress-log/` |
+| `.claude/skills/workspace-obsidian-start/` | nothing — delete it; the Obsidian skills left the template (see the `wp-obsidian-*` rows above) |
+| `.claude/skills/workspace-obsidian-progress-log/` | nothing — delete it; the Obsidian skills left the template (see the `wp-obsidian-*` rows above) |
 
 > The alignment scan of `/wp-update-from-master` (its Step 5b) rewrites the target's living docs from these old names to the new ones.
 

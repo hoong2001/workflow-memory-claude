@@ -100,9 +100,7 @@ project-memory/                        the project's own memory — plain folder
     ├── wp-git/            git with confirmation gates — commit, push, branch, undo; destructive steps always ask
     ├── wp-tfvc/           use tf.exe in a TFVC workspace the way git is used in a git repo
     ├── wp-packageref-to-packages-config/  convert a .NET Framework project from PackageReference back to packages.config
-    ├── wp-task-record/  one-off task (report run once, data patch) → its own folder under project-memory/tasks/
-    ├── wp-obsidian-start/  Obsidian entry-point dispatcher — routes to the right obsidian skill
-    └── wp-obsidian-progress-log/  cross-project progress card in the central Obsidian vault (dual-track write)
+    └── wp-task-record/  one-off task (report run once, data patch) → its own folder under project-memory/tasks/
 ```
 
 **Why the split:** `.claude/` is tool wiring — many teams gitignore it wholesale, which used
@@ -189,7 +187,7 @@ skills-dir plugin whose name matches an installed one is not loaded.
 
 | Layer | Files | Per project? |
 |-------|-------|--------------|
-| Framework (copy as-is) | `.claude/rules/workspace-*.md`, `.claude/skills/*` (all project-bound skills, incl. the Obsidian memory skills; the four stack-bound ones only while the stack matches), `.claude/hooks/*`, `.claude/scripts/*`, `.claude/adoption-conformance-scan.md`, `project-memory/modules/example-module/` template, the `_README.md` of `project-memory/tasks/`, `project-memory/docs/` and `project-memory/overview/references/`, `CLAUDE.md` skeleton, `SYNC-MANIFEST.md` | unchanged |
+| Framework (copy as-is) | `.claude/rules/workspace-*.md`, `.claude/skills/*` (all project-bound skills; the four stack-bound ones only while the stack matches), `.claude/hooks/*`, `.claude/scripts/*`, `.claude/adoption-conformance-scan.md`, `project-memory/modules/example-module/` template, the `_README.md` of `project-memory/tasks/`, `project-memory/docs/` and `project-memory/overview/references/`, `CLAUDE.md` skeleton, `SYNC-MANIFEST.md` | unchanged |
 | Framework, but merge by hand | `.claude/settings.json` — take the template hook entries, keep the project's own hooks and permissions | merge, never overwrite |
 | The stack config | `project-memory/stack-architecture.md` (+ `stack-architecture.next.md` and the four stack-bound skills when the stack differs — see **Core idea**) | swap each project |
 | Grows as you work | `CLAUDE.md` system description + module map, real module folders under `project-memory/modules/` | filled per project |
@@ -198,7 +196,7 @@ skills-dir plugin whose name matches an installed one is not loaded.
 
 - Every rule in `.claude/rules/` without `paths:` frontmatter loads at launch, so it costs context every turn — keep them tight. `workspace-update-memory.md`, `workspace-doc-writing-style.md`, `workspace-sql-house-style.md`, `workspace-build-loop.md`, and `workspace-code-style.md` are path-scoped: each loads when Claude reads or writes a matching file. The `@import` list in `CLAUDE.md` is an index; removing a line disables nothing — to disable a rule, move it out of `.claude/rules/`.
 - `stack-architecture.md` is `@import`ed too: hard constraints stay always-on so Claude never suggests off-stack code.
-- Eleven skills are user-invoked — Claude never runs them; type the command yourself: `/wp-module-save-implementation`, `/wp-task-record`, `/wp-retro`, `/wp-system-spec-discuss`, `/wp-system-overview-spec-generator`, `/wp-update-from-master`, `/wp-secret-scan`, `/wp-connstr-check`, `/wp-nlog-check`, `/wp-packageref-to-packages-config`, `/wp-obsidian-start`. Trigger tiers: `.claude/skills/README.md` → Trigger convention.
+- Ten skills are user-invoked — Claude never runs them; type the command yourself: `/wp-module-save-implementation`, `/wp-task-record`, `/wp-retro`, `/wp-system-spec-discuss`, `/wp-system-overview-spec-generator`, `/wp-update-from-master`, `/wp-secret-scan`, `/wp-connstr-check`, `/wp-nlog-check`, `/wp-packageref-to-packages-config`. Trigger tiers: `.claude/skills/README.md` → Trigger convention.
 
 ## Skill dependencies (important when copying)
 
@@ -213,8 +211,7 @@ with the folder:
   `wp-database-design`, `wp-csharp-gof-design-patterns`, `wp-aspnet-mvc-frontend-standards`;
 - the steering-file writing standard: `wp-writing-for-agents`;
 - maintenance: `wp-update-from-master`, `wp-secret-scan`, `wp-connstr-check`, `wp-nlog-check`, `wp-git`,
-  `wp-tfvc`, `wp-packageref-to-packages-config`;
-- the Obsidian add-on: `wp-obsidian-start`, `wp-obsidian-progress-log` (see below).
+  `wp-tfvc`, `wp-packageref-to-packages-config`.
 
 No user-level (global) skill is required: copying the framework files (adoption step 1) brings
 everything along.
@@ -235,20 +232,3 @@ Skills travel with the folder; these tools do not. Install them on each develope
 | A SQL client on `PATH` (`sqlcmd`) | the read-only catalog read of `.claude/skills/_database-access.md` (`/wp-module-code-trace-flow` Step 3.1, `wp-database-design`) | no direct read — the user runs the catalog query and saves the output to `schema/` | Microsoft's `sqlcmd` (SQL Server command-line tools) |
 | `archify` skill (personal, optional) | the diagram offer at the end of `/wp-module-code-trace-flow` and `/wp-module-technical-design` | no offer — the Mermaid diagram in `<name>-flow.md` still renders | install it as a user-level skill; see `.claude/skills/_optional-diagram.md` |
 
-### Obsidian memory skills (optional add-on)
-
-`wp-obsidian-start` and `wp-obsidian-progress-log` are project-bound like the rest and travel with
-`.claude/`, but unlike the core workflow they reach into the user's Obsidian vault. The two are
-fully independent (no cross-skill dependency) and can be split apart safely: `wp-obsidian-start`
-is a pure dispatcher that resolves no path; `wp-obsidian-progress-log` is the only one that
-needs the vault path, set once per machine in its own gitignored
-`references/vault-path.local.json` (copied from the committed `vault-path.example.json`, so the
-real path never syncs), or else in `~/.claude/progress-vault.json` for every project on the
-machine. For the richest path both prefer the `obsidian` CLI plus the global
-`obsidian:*` plugin skills, but degrade gracefully:
-`wp-obsidian-progress-log` writes directly to the vault as plain Markdown when the CLI is absent,
-`wp-obsidian-start` says so and stops when the `obsidian:*` plugin is not installed, and
-the whole add-on stays inert until you invoke it, so a project that never touches Obsidian is
-unaffected. `wp-obsidian-progress-log` is the cross-project counterpart to `wp-module-save-implementation` (a
-shallow snapshot vs. the deep in-project record). No workflow step reminds anyone to run it — not
-everyone uses Obsidian, so the add-on waits to be invoked.

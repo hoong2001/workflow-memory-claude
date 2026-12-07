@@ -27,8 +27,7 @@
  * write that leaves every header as it was produces no git diff.
  *
  * Optional cross-project mirror: when this machine has a vault path configured (the
- * wp-obsidian-progress-log skill's references/vault-path.local.json, else
- * ~/.claude/progress-vault.json — both { "vaultPath": "..." }), the same render() output is
+ * ~/.claude/progress-vault.json, { "vaultPath": "..." }), the same render() output is
  * also written to <vault>/Project Progress/<project>/_plans.md (plus frontmatter, plan links
  * as file:/// URLs), and <vault>/Project Progress/_Live plans.md is rebuilt by copying every
  * project's table block verbatim under a heading per project. One table format, owned by
@@ -192,22 +191,15 @@ function regenerate() {
 
 // ---------- optional cross-project mirror (Obsidian vault or any plain folder) ----------
 
-// Opt-in per machine: first config found wins. No config → no-op, so a teammate without a
-// vault never notices this exists.
-const VAULT_CONFIGS = [
-  join(ROOT, '.claude', 'skills', 'wp-obsidian-progress-log', 'references', 'vault-path.local.json'),
-  join(homedir(), '.claude', 'progress-vault.json'),
-];
+// Opt-in per machine. No config → no-op, so a teammate without a vault never notices this exists.
+const VAULT_CONFIG = join(homedir(), '.claude', 'progress-vault.json');
 const PROJECT = basename(ROOT);
 const NOTE_NAME = '_plans.md';
 
 function vaultPath() {
-  for (const file of VAULT_CONFIGS) {
-    if (!existsSync(file)) continue;
-    const path = JSON.parse(readFileSync(file, 'utf8')).vaultPath;
-    if (path && !path.includes('<')) return path; // skip the example placeholder
-  }
-  return null;
+  if (!existsSync(VAULT_CONFIG)) return null;
+  const path = JSON.parse(readFileSync(VAULT_CONFIG, 'utf8')).vaultPath;
+  return path && !path.includes('<') ? path : null; // skip the example placeholder
 }
 
 function mirrorToVault(plans) {

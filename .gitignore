@@ -1,4 +1,4 @@
-# Machine-local config (e.g. a skill's references/vault-path.local.json) - never committed.
+# Machine-local config - never committed.
 *.local.json
 
 # Ad-hoc task records (project-memory/tasks/) hold real business data - report
