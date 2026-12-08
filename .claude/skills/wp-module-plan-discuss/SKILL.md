@@ -26,7 +26,7 @@ Converge a stated module-level requirement into a work-ready plan in the module'
 
 ## Step 1 — Evidence before questions
 
-Read the target module's memory BEFORE asking anything: `MODULE.md` (local conventions + known gotchas), `<name>-flow.md`, the recorded decisions on each file of the suspected cut (**Recorded decisions** in `.claude/skills/_shared-conventions.md`), `schema/` and `references/` if relevant, and the real code around the suspected cut point. Most "questions" die here — the docs or the code already answer them.
+Read the target module's memory BEFORE asking anything: `MODULE.md` (local conventions + known gotchas), `<name>-flow.md`, the recorded decisions on each file of the suspected cut (**Recorded decisions** in `.claude/skills/_shared-conventions.md`), `schema/` and `references/` if relevant, and the real code around the suspected cut point. Most "questions" die here — the docs or the code already answer them. Write what the recorded-decisions read found into the plan's `Recorded decisions` row.
 
 If the code is unfamiliar and no flow doc exists, route through `/wp-module-code-trace-flow` first to extract the flow, then come back.
 
@@ -96,6 +96,7 @@ twenty. A genuinely empty section keeps its heading, with one line saying why it
 | Material | inputs: files, tables, views, references, schemas |
 | Boundary | what is explicitly OUT of scope |
 | Definition of Done | the verifiable criterion the USER checks after building |
+| Recorded decisions | each impl record and decision number read for the cut's files (Step 1), or `none`; a decision this plan reverses is also a Decisions & open items row |
 
 ## Touch points — what changes where
 
@@ -117,8 +118,8 @@ twenty. A genuinely empty section keeps its heading, with one line saying why it
 
 Three rules make these tables worth their ink:
 
-- **`Goal` appears once, above the table** — the five-element table carries the other four, so
-  nothing is written twice.
+- **`Goal` appears once, above the table** — the five-element table carries the other four plus the
+  recorded decisions read, so nothing is written twice.
 - **Touch points is the coarse cut, not the design.** File + one line of what changes, as far as
   the evidence in Step 1 actually supports. The exact class/method map, the API surface and the SQL
   belong to `/wp-module-technical-design`'s `## Class & file map`; this table is the honest
