@@ -70,8 +70,7 @@ that restates the diagram is deleted.
   `file:method` or document that holds the condition. Prose after it stays ≤3 lines.
 - **Comparison and structure use the types above.** Options side by side → a table (parallel
   content). A structure — layers, components, containment — → a `flowchart` with one `subgraph` per
-  layer or group, as in the plan's Class & file map. `flowchart`, `sequenceDiagram`, `erDiagram` and
-  `stateDiagram-v2` are the whole set of Mermaid types.
+  layer or group, as in the plan's Class & file map.
 - **Direction:** every `flowchart` is `TB` — a long chain grows taller, never smaller. `LR` only
   when the whole diagram holds ≤2 subgraphs, or is one short chain of ≤5 nodes.
 - **Syntax:** `flowchart`, `sequenceDiagram`, `classDiagram`, `erDiagram` and `stateDiagram-v2` only; ≤12 nodes per diagram, more
