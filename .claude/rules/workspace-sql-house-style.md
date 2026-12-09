@@ -3,9 +3,10 @@ paths:
   - "**/*.sql"
 ---
 
-# SQL House Style — Schema & Seed Scripts
+# SQL House Style — Schema, Seed & Delivered Scripts
 
-Scope: `.sql` files — table/view definitions and seed/reference-data scripts.
+Scope: `.sql` files — table/view definitions, seed/reference-data scripts, and any script delivered
+for a person to run.
 
 ## 1. Seed scripts are plain INSERTs
 
@@ -30,3 +31,18 @@ reply does NOT count as delivering them.
 
 **Why:** a described script is indistinguishable from a finished one in a status report,
 so the gap only surfaces at deployment time.
+
+## 4. RAISERROR arguments are plain variables
+
+Pass each `RAISERROR` substitution argument (`%s`, `%d`) as a bare variable or literal: assign the
+value to its own variable first — `VARCHAR` for `%s`, `INT` for `%d` — then pass that variable.
+
+```sql
+DECLARE @CutoffText VARCHAR(10) = CONVERT(VARCHAR(10), @Cutoff, 120);
+RAISERROR('Cut-off %s done', 0, 1, @CutoffText) WITH NOWAIT;
+```
+
+**Why:** the argument slot accepts no expression and no `DATE` type, though the same expression is
+legal everywhere else in the statement. Seen on SQL Server 2022: a `DATE` variable fails with
+Msg 2748, an inline `CONVERT(...)` with Msg 156, `YEAR(@x)` with Msg 102. The script reads fine in
+review, so the error surfaces only when the person runs it.
