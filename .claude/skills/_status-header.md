@@ -54,7 +54,7 @@ comes after:
 |---|---|---|---|
 | `Planned` | — | The plan exists; nothing else has happened | `/wp-module-plan-discuss` |
 | `Designed` | — | `## Technical Design` + `## Tasks` sections have been appended | `/wp-module-technical-design` |
-| `Building` | `N/M` if the plan has a `## Tasks` table, else — | Code has started — `N` = `☑` rows, `M` = total rows | the Step 2 act loop |
+| `Building` | `N/M` if the plan has a `## Tasks` table, else — | Code has started — `N` = `☑` rows, `M` = total rows | the Step 2 act loop; `/wp-code-review` keeps it when it appends `## Review` |
 | `Blocked` | one line: the reason (required) | Stopped on something external, or an open `🔴` row in `## Decisions & open items` | whoever hits the blocker |
 | `Done` | — | Finished | `/wp-module-save-implementation` |
 

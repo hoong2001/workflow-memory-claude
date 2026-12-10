@@ -7,6 +7,8 @@ paths:
 
 Judge each item; touch files only as needed. Branch D one-off tasks stop at `/wp-task-record`; nothing below applies except the item 7 friction reminder, which that skill carries.
 
+## 0. Review the change → the plan's `## Review` — REMIND in one line, when the plan's last `## Tasks` row is `☑` and it has no `## Review` yet: "Ready for review → type `/wp-code-review`"; the user runs it, and item 1 follows once its findings are settled
+
 ## 1. Record this task (core) → `project-memory/modules/<name>/impl/<name>-<date>-<slug>.md` — REMIND in one line: "Ready to record → type `/wp-module-save-implementation`"; the user runs it
 The record's sections are the template in `.claude/skills/wp-module-save-implementation/SKILL.md` Step 1; the skill also lightweight-syncs `<name>-flow.md` (item 4).
 

@@ -48,6 +48,8 @@ project-memory/                        the project's own memory — plain folder
     └── impl/<name>-<date>-<slug>.md   post-change records (/wp-module-save-implementation)
 .claude/                               tool wiring — gitignore with care, see below
 ├── settings.json                      hook wiring (commit it — the credential guard and the status view live here)
+├── agents/
+│   └── wp-code-reviewer.md            read-only reviewer, one axis per run; spawned only by /wp-code-review
 ├── hooks/
 │   ├── block-secrets.mjs              PreToolUse guard: denies credentials written into docs (Node, any OS)
 │   ├── project-memory-english-check.mjs  PreToolUse: denies a write that adds Chinese characters to a project-memory .md file (references/ and tasks/ are exempt)
@@ -86,6 +88,7 @@ project-memory/                        the project's own memory — plain folder
     ├── wp-module-plan-discuss/   talk a module goal into a work-ready plan (gap detection scales depth)
     ├── wp-module-technical-design/  append "Technical Design" + "Tasks" (vertical slices when needed) to the SAME plan file
     ├── wp-module-code-trace-flow/  legacy code → extract <name>-flow.md
+    ├── wp-code-review/  last Tasks row ☑? three isolated reviewers (Spec · Standards · Correctness) → ## Review in the plan (user-invoked)
     ├── wp-module-save-implementation/  save impl record + sync flow (user-invoked)
     ├── wp-retro/  session hit friction? trace it, then fix the environment (check · pointer · rule) — you pick
     ├── wp-writing-for-agents/  how to write steering files (.claude/, CLAUDE.md) — fork of mattpocock/skills, MIT
@@ -149,6 +152,7 @@ status view is stale until it hides a half-built plan:
 .claude/*
 !.claude/rules/
 !.claude/skills/
+!.claude/agents/
 !.claude/hooks/
 !.claude/scripts/
 !.claude/settings.json
@@ -165,7 +169,7 @@ Defined in `.claude/rules/workspace-workflow.md` (always-on; the build, decision
 
 1. **Requirement in** — bring the requirement (only an idea or a problem so far → `/wp-interview` turns it into a confirmed goal first / a whole-system spec in the format of `.claude/skills/_system-spec-template.md`, none yet → `/wp-system-spec-discuss`, then `/wp-system-overview-spec-generator` bootstraps a new system or expands a live one / stated directly, optionally naming the module + files / or any goal, clear or fuzzy, via `/wp-module-plan-discuss` — its gap detection scales the discussion depth). Claude extracts what + why and identifies the target module + state.
 2. **Core loop** — branch by module state (A existing — open BOTH `MODULE.md` and `<name>-flow.md`, then grep the plan headers in `plans/` for work left unfinished / B legacy / C new / D one-off task, where the system keeps nothing afterwards → `/wp-task-record`, and Step 3 is skipped) → code → build → test (Claude builds, handles what the build hits when the fix stays inside the task's own code, stops and asks for the rest, and reports both; before the test it checks the changed files against the module's recorded decisions, ruled-out options and Local conventions and stops on a conflict; the user runs the test, Claude fixes from the reported results) → save on every change, the plan's status header included.
-3. **Wrap up** — update memory per `workspace-update-memory.md` (impl record, gotchas, plan, index).
+3. **Wrap up** — update memory per `workspace-update-memory.md` (review, impl record, gotchas, plan, index).
 
 Every stop — a task done, a skill run finished, a coding chunk handed over for test, or work blocked — ends with a handoff tree. Nothing pending → **✅ Done** · **🏁 Closed**. Still pending → **✅ Done** · **⏳ In progress** (only while work runs) · **⚠️ Attention** (only what needs a human) · **👉 You now** · **🔜 Next**; a live plan also gets You now and Next in its `> **Resume:**` line, so the next session reads them from the plan. Shape and the closed test: `.claude/skills/_shared-conventions.md` → Handoff.
 
@@ -187,7 +191,7 @@ skills-dir plugin whose name matches an installed one is not loaded.
 
 | Layer | Files | Per project? |
 |-------|-------|--------------|
-| Framework (copy as-is) | `.claude/rules/workspace-*.md`, `.claude/skills/*` (all project-bound skills; the four stack-bound ones only while the stack matches), `.claude/hooks/*`, `.claude/scripts/*`, `.claude/adoption-conformance-scan.md`, `project-memory/modules/example-module/` template, the `_README.md` of `project-memory/tasks/`, `project-memory/docs/` and `project-memory/overview/references/`, `CLAUDE.md` skeleton, `SYNC-MANIFEST.md` | unchanged |
+| Framework (copy as-is) | `.claude/rules/workspace-*.md`, `.claude/skills/*` (all project-bound skills; the four stack-bound ones only while the stack matches), `.claude/agents/*`, `.claude/hooks/*`, `.claude/scripts/*`, `.claude/adoption-conformance-scan.md`, `project-memory/modules/example-module/` template, the `_README.md` of `project-memory/tasks/`, `project-memory/docs/` and `project-memory/overview/references/`, `CLAUDE.md` skeleton, `SYNC-MANIFEST.md` | unchanged |
 | Framework, but merge by hand | `.claude/settings.json` — take the template hook entries, keep the project's own hooks and permissions | merge, never overwrite |
 | The stack config | `project-memory/stack-architecture.md` (+ `stack-architecture.next.md` and the four stack-bound skills when the stack differs — see **Core idea**) | swap each project |
 | Grows as you work | `CLAUDE.md` system description + module map, real module folders under `project-memory/modules/` | filled per project |
@@ -196,7 +200,7 @@ skills-dir plugin whose name matches an installed one is not loaded.
 
 - Every rule in `.claude/rules/` without `paths:` frontmatter loads at launch, so it costs context every turn — keep them tight. `workspace-update-memory.md`, `workspace-doc-writing-style.md`, `workspace-sql-house-style.md`, `workspace-build-loop.md`, and `workspace-code-style.md` are path-scoped: each loads when Claude reads or writes a matching file. The `@import` list in `CLAUDE.md` is an index; removing a line disables nothing — to disable a rule, move it out of `.claude/rules/`.
 - `stack-architecture.md` is `@import`ed too: hard constraints stay always-on so Claude never suggests off-stack code.
-- Ten skills are user-invoked — Claude never runs them; type the command yourself: `/wp-module-save-implementation`, `/wp-task-record`, `/wp-retro`, `/wp-system-spec-discuss`, `/wp-system-overview-spec-generator`, `/wp-update-from-master`, `/wp-secret-scan`, `/wp-connstr-check`, `/wp-nlog-check`, `/wp-packageref-to-packages-config`. Trigger tiers: `.claude/skills/README.md` → Trigger convention.
+- Eleven skills are user-invoked — Claude never runs them; type the command yourself: `/wp-code-review`, `/wp-module-save-implementation`, `/wp-task-record`, `/wp-retro`, `/wp-system-spec-discuss`, `/wp-system-overview-spec-generator`, `/wp-update-from-master`, `/wp-secret-scan`, `/wp-connstr-check`, `/wp-nlog-check`, `/wp-packageref-to-packages-config`. Trigger tiers: `.claude/skills/README.md` → Trigger convention.
 
 ## Skill dependencies (important when copying)
 
@@ -205,6 +209,7 @@ with the folder:
 
 - the module chain: `wp-interview`, `wp-system-spec-discuss`, `wp-system-overview-spec-generator`,
   `wp-module-plan-discuss`, `wp-module-code-trace-flow`, `wp-module-technical-design`,
+  `wp-code-review` (with its subagent `.claude/agents/wp-code-reviewer.md`),
   `wp-module-save-implementation`, `wp-retro`;
 - one-off work: `wp-task-record`;
 - the stack-bound standards that apply while coding: `wp-repository-unitofwork-pattern`,

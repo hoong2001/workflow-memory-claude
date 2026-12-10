@@ -16,7 +16,7 @@
 
 ## Trigger convention
 
-- **User-invoked** (`disable-model-invocation: true`) — only you can run these: type `/wp-<name>`. The agent never fires them; where a rule names one, it tells you to run it, and the wrap-up reminders name the full command to type (`/wp-module-save-implementation`, `/wp-retro`, `/wp-task-record`). `module-save-implementation`, `task-record`, `retro`, `system-spec-discuss`, `system-overview-spec-generator`, `update-from-master`, `secret-scan`, `connstr-check`, `nlog-check`, `packageref-to-packages-config`.
+- **User-invoked** (`disable-model-invocation: true`) — only you can run these: type `/wp-<name>`. The agent never fires them; where a rule names one, it tells you to run it, and the wrap-up reminders name the full command to type (`/wp-code-review`, `/wp-module-save-implementation`, `/wp-retro`, `/wp-task-record`). `code-review`, `module-save-implementation`, `task-record`, `retro`, `system-spec-discuss`, `system-overview-spec-generator`, `update-from-master`, `secret-scan`, `connstr-check`, `nlog-check`, `packageref-to-packages-config`.
 - **User-triggered** (model-invocable, never auto-run) — you type `/skill-name`, or ask in words and the agent fires it. Everything in the build chain and `wp-interview`.
 - **Auto-triggered** — the agent reaches for these on its own when the work matches. The coding-standard skills (`repository-unitofwork-pattern`, `database-design`, `csharp-gof-design-patterns`, `aspnet-mvc-frontend-standards`) the steering-file writing standard (`writing-for-agents`), `wp-tfvc` in a TFVC workspace, and `wp-git` — which only proposes; every tier 2 and tier 3 operation waits for your answer.
 
@@ -39,6 +39,9 @@ requirement ──────────────┤                       
                                csharp-gof-design-patterns (design / refactor)
                                aspnet-mvc-frontend-standards (UI)
                                    │
+                                   ▼  last Tasks row ☑
+                          code-review  (Spec · Standards · Correctness, three isolated read-only
+                                   │    reviewers → ## Review in the SAME plan; fixes loop back)
                                    ▼
                           save-implementation  (wrap up: impl record + sync plan + refresh flow.md)
                                    │
@@ -66,6 +69,7 @@ routed to one of the entry points above or to a one-off task.
 - **New table, new column, or who may write a shared table?** → `database-design` (conventions, ownership, the plan's Data model).
 - **Should this be a Strategy / Factory / some pattern?** → `csharp-gof-design-patterns` (no named pain, no pattern).
 - **Plan done, builds in one pass** → just code; skip `technical-design`.
+- **Last Tasks row ☑, before the wrap-up** → type `/wp-code-review` (three isolated reviewers; findings land in the plan's `## Review`).
 - **Done coding a milestone** → type `/wp-module-save-implementation` (your trigger, not the agent's).
 - **The session fought you — rebuilds, repeated corrections, a long hunt for one fact** → type `/wp-retro` (fixes the workflow so it does not recur; the code is not its job).
 - **Resuming this project after a gap / "where was I?"** → `project-memory/project-memory-status.md`, then the live plan's `> **Resume:**` line.

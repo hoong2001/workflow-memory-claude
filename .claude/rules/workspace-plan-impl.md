@@ -3,8 +3,8 @@
 This file owns only the principles that apply to EVERY document written under
 `project-memory/` (plans, impl records, MODULE.md, flow docs, the overview) or `.claude/`:
 
-- **One task, one document.** A task's plan is a single file; `/wp-module-technical-design`
-  appends its sections into it, never a sibling file — so the
+- **One task, one document.** A task's plan is a single file; `/wp-module-technical-design` and
+  `/wp-code-review` append their sections into it, never a sibling file — so the
   plan and its paired `impl/` record stay one-to-one.
 - **Write at the milestone, not at session end.** A document deferred is a document lost.
 - **Write for a reader with no prior context** — a future session must be able to act on it

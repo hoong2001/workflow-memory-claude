@@ -12,7 +12,7 @@ Sync pulls the master by **git clone** — no machine-specific folder path to ma
 |---|---|
 | Repo | `https://github.com/hoong2001/workflow-memory-claude.git` (public — anonymous clone) |
 | Branch | `main` |
-| Version | `20.2.0` |
+| Version | `20.3.0` |
 
 Override by editing this block, or by giving the skill a different URL/branch when it asks.
 A **local master path** is the fallback only — for working offline or testing an unpushed
@@ -33,6 +33,7 @@ master; git is the default source.
 |---|---|
 | `.claude/rules/` | Behavioral rules (whole folder) |
 | `.claude/skills/` | Workflow skills (whole folder) |
+| `.claude/agents/` | Subagents the workflow skills spawn, such as `wp-code-reviewer` for `/wp-code-review` (whole folder) |
 | `.claude/hooks/` | Hook scripts, wired in by the `.claude/settings.json` merge below (whole folder) |
 | `.claude/scripts/` | Scripts the workflow runs, such as the build step (whole folder) |
 | `.claude/adoption-conformance-scan.md` | Conformance-scan procedure, read once when a project adopts the template |
@@ -90,7 +91,9 @@ Root `README.md`, `LICENSE` — they describe/govern the master repo itself.
 
 > **`.gitignore` merge:** add only those lines (plus their comments) to the target's existing
 > file. Without them a project commits machine-local config and its ad-hoc task records — report
-> queries, customer data — into its repo. A project with a private repo that WANTS its task
+> queries, customer data — into its repo. A target that ignores `.claude/*` and whitelists folders
+> (root `README.md` → Gitignoring `.claude/`) also needs `!.claude/agents/`, or `/wp-code-review`
+> finds no reviewer in a fresh clone. A project with a private repo that WANTS its task
 > records versioned skips the tasks block.
 
 **Merge procedure for grey-zone files:** diff master vs. target, apply only the

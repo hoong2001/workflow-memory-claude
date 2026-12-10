@@ -1,11 +1,11 @@
 ---
 name: wp-writing-for-agents
-description: Writing steering files for agents. Use when creating or editing a skill or rule under .claude/, or modifying CLAUDE.md.
+description: Writing steering files for agents. Use when creating or editing a skill, rule or subagent under .claude/, or modifying CLAUDE.md.
 ---
 
 Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.
 
-**Scope in this workflow:** steering files — `.claude/rules/`, `.claude/skills/`, root `CLAUDE.md`. Documents under `project-memory/` (plans, impl records, `MODULE.md`, flow docs, the overview) are read by people as well as agents: they keep the explanation and the reasons a human reader needs, and follow `.claude/rules/workspace-doc-writing-style.md`.
+**Scope in this workflow:** steering files — `.claude/rules/`, `.claude/skills/`, `.claude/agents/`, root `CLAUDE.md`. Documents under `project-memory/` (plans, impl records, `MODULE.md`, flow docs, the overview) are read by people as well as agents: they keep the explanation and the reasons a human reader needs, and follow `.claude/rules/workspace-doc-writing-style.md`.
 
 When the document you're writing is a skill, read [`SKILL-MECHANICS.md`](SKILL-MECHANICS.md) for frontmatter, invocation choice, and router skills.
 

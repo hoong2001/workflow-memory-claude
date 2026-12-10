@@ -13,7 +13,7 @@ paths:
 
 **Language: English** — the document, and the code and comments it quotes.
 
-**Two readerships, two depths.** Steering files — `.claude/rules/`, `.claude/skills/`, root
+**Two readerships, two depths.** Steering files — `.claude/rules/`, `.claude/skills/`, `.claude/agents/`, root
 `CLAUDE.md` — are read by the agent alone and also follow `wp-writing-for-agents`: every line must
 change behaviour, so explanation the model already knows is cut. Documents under `project-memory/`
 are read by people too: they keep the explanation and the reasons a reader with no prior context
