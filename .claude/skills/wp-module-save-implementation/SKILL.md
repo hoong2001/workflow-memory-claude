@@ -37,8 +37,9 @@ A decision that reverses an earlier record names it: "Overrides impl/<file>.md �
 
 ## Ruled out
 (Each option that was considered or tried and dropped, with why — so a later session does not
-propose it again. Sources: the plan's rejected options and every approach that failed while
-building. Write "None" when nothing was ruled out.)
+propose it again. Sources: the plan's rejected options, every approach that failed while
+building, and each `Won't fix` row of the plan's `## Review` (`/wp-code-review`) — the finding
+and its reason. Write "None" when nothing was ruled out.)
 - **<option>** — <why it was dropped>
 
 ## Files touched

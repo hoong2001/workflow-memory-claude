@@ -41,7 +41,8 @@ requirement ──────────────┤                       
                                    │
                                    ▼  last Tasks row ☑
                           code-review  (Spec · Standards · Correctness, three isolated read-only
-                                   │    reviewers → ## Review in the SAME plan; fixes loop back)
+                                   │    reviewers → ## Review in the SAME plan; you pick the fixes,
+                                   │    each re-reviewed blind, two failed rounds → you decide)
                                    ▼
                           save-implementation  (wrap up: impl record + sync plan + refresh flow.md)
                                    │
