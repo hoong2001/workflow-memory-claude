@@ -227,6 +227,12 @@ Dapper query results are wrapped in Result classes. There are no separate DTO or
 - ✘ Async / Await — a team choice, not a compiler limit: synchronous code keeps stack traces and breakpoints simple to follow, which lowers the debugging barrier
 - ✘ Entity Framework, or any heavy/full ORM with change-tracking, lazy-loading, or LINQ-to-SQL translation — Dapper.NET (micro-ORM) is the only permitted data-access library
 - ✘ Stored procedures — SQL lives in Repository methods as raw, parameterized SQL
+- ✘ Triggers — a rule, a cascade or a check lives in Service or Repository code, where a reader
+  of the call path sees it. One exception, the **audit trigger**: an `AFTER` trigger that opens
+  with `SET NOCOUNT ON` and only inserts the `inserted` / `deleted` rows into an audit table in
+  the same database, with no `ROLLBACK` or `THROW`. Audit columns (`CreatedBy`, `UpdatedAt` …)
+  stay in the Repository's SQL. `SET NOCOUNT ON` keeps the row count Dapper's `Execute` returns
+  to the audited table's rows — without it, the trigger's rows are added in.
 - ✘ DTO or Entity layers — use Result objects only
 
 ### 4.2 Frontend (JavaScript & CSS)

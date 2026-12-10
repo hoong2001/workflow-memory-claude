@@ -15,7 +15,7 @@ Two parts. **Query design** (`references/query-design.md`) applies to every piec
 | What a query does, how simple it stays, where logic lives (SQL vs Service), reading the real definition first | **this skill** → `references/query-design.md` |
 | `DynamicParameters`, UnitOfWork, BaseRepository, Dapper mechanics | `wp-repository-unitofwork-pattern` |
 | `.sql`-file conventions — plain-INSERT seeds, ship it as a real file | `.claude/rules/workspace-sql-house-style.md` rule |
-| SQL Server version, layering, forbidden patterns (no stored procedures, no EF) | `project-memory/stack-architecture.md` §1, §2, §4.1 |
+| SQL Server version, layering, forbidden patterns (no stored procedures, no EF, triggers for audit only) | `project-memory/stack-architecture.md` §1, §2, §4.1 |
 
 ## Query design
 
