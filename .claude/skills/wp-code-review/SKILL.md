@@ -22,11 +22,21 @@ chunk; this review leaves them there.
 
 ## Step 1 · Locate the plan
 
-The user names it; otherwise grep the module's status headers
-(`grep -H "^> \*\*Status:\*\*" project-memory/modules/<name>/plans/[!_]*.md`) and take the plan at
-`Building` whose `Detail` reads `M/M`. Several → ask which (**Question pattern** in
-`.claude/skills/_shared-conventions.md`). Rows still `☐` → name them and stop: the review judges a
-finished change. A plan with no `## Tasks` table qualifies at `Building`.
+Take the first source that yields a plan:
+
+1. A plan path in the arguments (`/wp-code-review @project-memory/modules/<name>/plans/<file>.md`)
+   → that plan, no confirmation needed.
+2. The plan whose `## Tasks` rows this session ticked.
+3. A scan of every module: `grep -H "^> \*\*Status:\*\*" project-memory/modules/*/plans/[!_]*.md`,
+   keeping each plan at `Building` whose `Detail` reads `M/M` or is absent (no `## Tasks` table).
+4. Nothing found → ask for the plan path in one line, and wait.
+
+A plan from source 2 or 3 is a guess: confirm it in the same `AskUserQuestion` call as Step 2's
+fixed point — the plan question first, the candidates as its options, the inferred one recommended
+(**Question pattern** in `.claude/skills/_shared-conventions.md`). A different pick re-infers the
+fixed point and asks it again.
+
+The chosen plan still has `☐` rows → name them and stop: the review judges a finished change.
 
 ## Step 2 · Pin the change and write the diff file
 
