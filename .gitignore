@@ -8,8 +8,10 @@ project-memory/tasks/*
 !project-memory/tasks/_README.md
 
 # Master only - not in SYNC-MANIFEST's .gitignore row. Interviews run here test
-# wp-interview; a project commits its own interviews like its plans.
-project-memory/interviews/
+# wp-interview; a project commits its own interviews like its plans. Only the
+# convention file is committed here.
+project-memory/interviews/*
+!project-memory/interviews/_README.md
 
 # Master only - archify working folders (candidate.json, rendered HTML, receipts) for diagrams
 # drawn here; the committed result is assets/workflow-diagram.png.

@@ -12,7 +12,7 @@ Sync pulls the master by **git clone** — no machine-specific folder path to ma
 |---|---|
 | Repo | `https://github.com/hoong2001/workflow-memory-claude.git` (public — anonymous clone) |
 | Branch | `main` |
-| Version | `20.6.0` |
+| Version | `20.6.1` |
 
 Override by editing this block, or by giving the skill a different URL/branch when it asks.
 A **local master path** is the fallback only — for working offline or testing an unpushed
@@ -40,6 +40,7 @@ master; git is the default source.
 | `project-memory/modules/example-module/` | Module scaffold template |
 | `project-memory/overview/references/_README.md` | System-references folder conventions (the folder's own files are never synced) |
 | `project-memory/tasks/_README.md` | One-off task folder conventions (the folder's own records are never synced) |
+| `project-memory/interviews/_README.md` | Interview folder conventions (the folder's own records are never synced) |
 | `project-memory/docs/_README.md` | Shared-docs folder conventions (the folder's own files are never synced) |
 | `SYNC-MANIFEST.md` | This manifest itself |
 
@@ -57,7 +58,7 @@ Root `README.md`, `LICENSE` — they describe/govern the master repo itself.
 | `project-memory/overview/system-overview-spec.md` | That system's functional spec |
 | `project-memory/overview/references/<any file but _README.md>` | That system's reference materials |
 | `project-memory/docs/<any file but _README.md>` | Shared files several modules lean on but none owns |
-| `project-memory/interviews/` | Interview records written by `wp-interview` |
+| `project-memory/interviews/<any file but _README.md>` | Interview records written by `wp-interview` |
 | `project-memory/tasks/<any task folder>/` | One-off task records — `TASK.md`, `schema/`, `output/`, `references/`. Git-ignored in the target too, so a sync never sees them |
 | `project-memory/project-memory-status.md` | Generated from the target's own plans by its own `project-memory-status.mjs` hook — copying the master's would show the master's modules. Rebuild it in the target with `node .claude/hooks/project-memory-status.mjs --regenerate` |
 | Root `CLAUDE.md` Module Map section | Project state (see grey zone below) |
