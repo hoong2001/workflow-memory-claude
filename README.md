@@ -48,6 +48,7 @@ project-memory/                        the project's own memory — plain folder
     └── impl/<name>-<date>-<slug>.md   post-change records (/wp-module-save-implementation)
 .claude/                               tool wiring — gitignore with care, see below
 ├── settings.json                      hook wiring (commit it — the credential guard and the status view live here)
+├── adoption-conformance-scan.md       conformance-scan procedure, read once when a project adopts the template
 ├── agents/
 │   └── wp-code-reviewer.md            read-only reviewer, one axis per run; spawned only by /wp-code-review
 ├── hooks/
@@ -82,6 +83,8 @@ project-memory/                        the project's own memory — plain folder
     ├── _status-header.md              the status line of plans, task records and interview records (not a skill)
     ├── _database-access.md            how a skill reads the database catalog: ask first, read-only, no connection string in a document (not a skill)
     ├── _system-spec-template.md       the whole-system spec format: spec-discuss writes it, the generator reads it (not a skill)
+    ├── _optional-diagram.md           the asked-once archify diagram offer of code-trace-flow and technical-design (not a skill)
+    ├── README.md                      skills map: order, when to use each, trigger tiers (not a skill)
     ├── wp-interview/   only an idea or a problem? interview it into a confirmed goal, then route it
     ├── wp-system-spec-discuss/   no system spec yet? discuss one into existence (system scope only)
     ├── wp-system-overview-spec-generator/  spec → overview + scaffold modules (bound to the workflow)
