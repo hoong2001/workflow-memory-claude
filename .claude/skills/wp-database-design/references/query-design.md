@@ -108,14 +108,15 @@ using (var uow = new UnitOfWork(_connectionString))
 using (var uow = new UnitOfWork(_connectionString))
 {
     var rows = uow.OrderRepo.GetWithItemsByCustomer(customerId);
-    return rows.GroupBy(r => r.OrderId)
-               .Select(g => new OrderResult
-               {
-                   OrderId   = g.Key,
-                   OrderDate = g.First().OrderDate,
-                   Items     = g.Select(ToItem).ToList()
-               })
-               .ToList();
+    var rowsByOrder = rows.GroupBy(r => r.OrderId);
+    var orders = rowsByOrder.Select(g => new OrderResult
+                            {
+                                OrderId   = g.Key,
+                                OrderDate = g.First().OrderDate,
+                                Items     = g.Select(ToItem).ToList()
+                            })
+                            .ToList();
+    return orders;
 }
 ```
 

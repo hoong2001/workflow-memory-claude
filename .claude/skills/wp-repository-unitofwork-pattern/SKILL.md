@@ -81,7 +81,8 @@ public class UnitOfWork : IDisposable
 ```csharp
 using (var uow = new UnitOfWork(_connectionString, IsolationLevel.ReadUncommitted))
 {
-    return uow.ProductRepo.GetById(id);
+    var product = uow.ProductRepo.GetById(id);
+    return product;
 }
 ```
 
@@ -177,7 +178,8 @@ public class ProductRepository : BaseRepository
         var sql = @"SELECT ProductID, ProductName, Price, CategoryID, IsActive
                     FROM Products
                     WHERE ProductID = @ProductID";
-        return _connection.QueryFirstOrDefault<ProductResult>(sql, p, _transaction);
+        var product = _connection.QueryFirstOrDefault<ProductResult>(sql, p, _transaction);
+        return product;
     }
 
     // List
@@ -186,7 +188,8 @@ public class ProductRepository : BaseRepository
         var sql = @"SELECT ProductID, ProductName, Price, CategoryID, IsActive
                     FROM Products
                     WHERE IsActive = 1";
-        return _connection.Query<ProductResult>(sql, transaction: _transaction);
+        var products = _connection.Query<ProductResult>(sql, transaction: _transaction);
+        return products;
     }
 
     // Insert — returns new ID
@@ -200,7 +203,8 @@ public class ProductRepository : BaseRepository
         var sql = @"INSERT INTO Products (ProductName, Price, IsActive)
                     VALUES (@ProductName, @Price, @IsActive);
                     SELECT CAST(SCOPE_IDENTITY() AS BIGINT)";
-        return _connection.ExecuteScalar<long>(sql, p, _transaction);
+        var newId = _connection.ExecuteScalar<long>(sql, p, _transaction);
+        return newId;
     }
 
     // Update
@@ -215,7 +219,8 @@ public class ProductRepository : BaseRepository
                     SET ProductName = @ProductName,
                         Price       = @Price
                     WHERE ProductID = @ProductID";
-        return _connection.Execute(sql, p, _transaction) > 0;
+        var affected = _connection.Execute(sql, p, _transaction);
+        return affected > 0;
     }
 
     // Delete
@@ -225,7 +230,8 @@ public class ProductRepository : BaseRepository
         p.Add("@ProductID", id, DbType.Int64);
 
         var sql = "DELETE FROM Products WHERE ProductID = @ProductID";
-        return _connection.Execute(sql, p, _transaction) > 0;
+        var affected = _connection.Execute(sql, p, _transaction);
+        return affected > 0;
     }
 }
 ```
@@ -242,7 +248,8 @@ Define the whole SQL as one literal template with `{UPPER_SNAKE}` tokens, then f
 - **A token holds** a table or view name, an optional condition, an `ORDER BY` or a paging clause. An identifier token is
   filled from an enum, from a named constant, or after a whitelist check, never from request text.
 - **A helper returns the text for a token** and adds that condition's parameter in the same method; the caller writes
-  `sql = sql.Replace("{KEYWORD}", BuildKeywordFilter(p, criteria))`. A fragment that itself varies is a small template
+  `var keywordClause = BuildKeywordFilter(p, criteria);` then `sql = sql.Replace("{KEYWORD}", keywordClause)`
+  (Store-Then-Bind: the fragment is the value to read at a breakpoint). A fragment that itself varies is a small template
   filled the same way.
 - **A literal that carries meaning** (status code, warehouse code) is a named constant filled into a token.
 - **Extending a legacy `+` / `Append` query:** the added line carries `// legacy-sql`, which `sql-concat-check.mjs` lets
@@ -299,7 +306,8 @@ public IEnumerable<ProductResult> Search(ProductSearchResult criteria)
         sql = sql.Replace("{ACTIVE}", "");
     }
 
-    return _connection.Query<ProductResult>(sql, p, _transaction);
+    var products = _connection.Query<ProductResult>(sql, p, _transaction);
+    return products;
 }
 ```
 
@@ -318,6 +326,7 @@ public IEnumerable<ProductResult> GetByIds(IEnumerable<long> ids)
     var sql = @"SELECT ProductID, ProductName, Price, CategoryID, IsActive
                 FROM Products
                 WHERE ProductID IN @Ids";
-    return _connection.Query<ProductResult>(sql, p, _transaction);
+    var products = _connection.Query<ProductResult>(sql, p, _transaction);
+    return products;
 }
 ```

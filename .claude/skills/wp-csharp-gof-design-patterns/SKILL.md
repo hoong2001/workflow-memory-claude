@@ -79,7 +79,8 @@ public abstract class ExcelExportServiceBase<TRow> : BaseService where TRow : Ba
         var sheet = workbook.CreateSheet(SheetName);
         WriteHeader(sheet);
         WriteRows(sheet, rows);
-        return ToBytes(workbook);
+        var fileBytes = ToBytes(workbook);
+        return fileBytes;
     }
 
     protected abstract string SheetName { get; }

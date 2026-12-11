@@ -22,6 +22,11 @@ Write the form a debugger steps through line by line:
 - a LINQ or array-method chain (`.Where().Select().OrderBy()`, `.map().filter().sort()`) of more than 2 calls →
   at most 2 calls per statement: store the result in a named variable (`var`), then continue the
   next calls from that variable;
+- a Service, Repository, Dapper, RestSharp or own-helper call whose result goes straight into a
+  `return` or another call's argument (`return _connection.Query<T>(…)`, `Bar(Foo())`) →
+  Store-Then-Bind, the backend form of the frontend rule: store the result in a named variable,
+  then return or pass the variable, so a breakpoint reads it for the rest of the method. A
+  framework wrapper (`Ok`, `Json`, `View`) and a conversion (`ToString`, `Convert.To…`) stay inline;
 - `?.` / `??` chained more than once → an explicit `null` check;
 - an expression-bodied method (`=>`), a tuple return, pattern matching (`is` / `switch` on type) →
   a block body, a named class, an `as` cast plus a `null` check.
