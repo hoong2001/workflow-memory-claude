@@ -88,7 +88,7 @@ project-memory/                        the project's own memory — plain folder
     ├── wp-module-plan-discuss/   talk a module goal into a work-ready plan (gap detection scales depth)
     ├── wp-module-technical-design/  append "Technical Design" + "Tasks" (vertical slices when needed) to the SAME plan file
     ├── wp-module-code-trace-flow/  legacy code → extract <name>-flow.md
-    ├── wp-code-review/  last Tasks row ☑? three isolated reviewers (Spec · Standards · Correctness) → ## Review in the plan (user-invoked)
+    ├── wp-code-review/  last Tasks row ☑? three isolated reviewers (Spec · Standards · Correctness) → ## Review in the plan; `skip <reason>` records none needed (user-invoked)
     ├── wp-module-save-implementation/  save impl record + sync flow (user-invoked)
     ├── wp-retro/  session hit friction? trace it, then fix the environment (check · pointer · rule) — you pick
     ├── wp-writing-for-agents/  how to write steering files (.claude/, CLAUDE.md) — fork of mattpocock/skills, MIT

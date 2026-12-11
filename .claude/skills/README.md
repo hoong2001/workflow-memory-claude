@@ -42,7 +42,8 @@ requirement ──────────────┤                       
                                    ▼  last Tasks row ☑
                           code-review  (Spec · Standards · Correctness, three isolated read-only
                                    │    reviewers → ## Review in the SAME plan; you pick the fixes,
-                                   │    each re-reviewed blind, two failed rounds → you decide)
+                                   │    each re-reviewed blind, two failed rounds → you decide;
+                                   │    `skip <reason>` records that none is needed)
                                    ▼
                           save-implementation  (wrap up: impl record + sync plan + refresh flow.md)
                                    │
@@ -70,7 +71,7 @@ routed to one of the entry points above or to a one-off task.
 - **New table, new column, or who may write a shared table?** → `database-design` (conventions, ownership, the plan's Data model).
 - **Should this be a Strategy / Factory / some pattern?** → `csharp-gof-design-patterns` (no named pain, no pattern).
 - **Plan done, builds in one pass** → just code; skip `technical-design`.
-- **Last Tasks row ☑, before the wrap-up** → type `/wp-code-review` (three isolated reviewers; findings land in the plan's `## Review`).
+- **Plan's work done (last Tasks row ☑, or built and tested), before the wrap-up** → type `/wp-code-review` (three isolated reviewers; findings land in the plan's `## Review`); a plan that needs none → `/wp-code-review skip <reason>`, which ends the reminder.
 - **Done coding a milestone** → type `/wp-module-save-implementation` (your trigger, not the agent's).
 - **The session fought you — rebuilds, repeated corrections, a long hunt for one fact** → type `/wp-retro` (fixes the workflow so it does not recur; the code is not its job).
 - **Resuming this project after a gap / "where was I?"** → `project-memory/project-memory-status.md`, then the live plan's `> **Resume:**` line.

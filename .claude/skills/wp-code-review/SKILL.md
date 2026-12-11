@@ -2,6 +2,7 @@
 name: wp-code-review
 description: Review a finished plan's change on three axes — Spec, Standards, Correctness — in isolated read-only reviewers, before the wrap-up.
 disable-model-invocation: true
+argument-hint: "[skip <reason>] [@<plan path>]"
 ---
 
 # Code Review
@@ -16,9 +17,27 @@ with read-only tools (`.claude/agents/wp-code-reviewer.md`):
 The axes stay separate from brief to report: code can follow every rule and build the wrong thing,
 or build the right thing against the rules, and one axis must never mask another.
 
-Runs once per plan: after its last `## Tasks` row is `☑`, before `/wp-module-save-implementation`.
+Runs once per plan: after its work is done (its last `## Tasks` row is `☑`, or, with no `## Tasks`
+table, its code is built and tested), before `/wp-module-save-implementation`.
 The Decision check and Flow check of `.claude/rules/workspace-build-loop.md` already ran on every
 chunk; this review leaves them there.
+
+## Skip
+
+`skip` as the first argument records that this plan needs no review and runs nothing else:
+`/wp-code-review skip <reason> [@<plan path>]`. Locate the plan by Step 1, `☐` rows allowed, a
+guessed plan confirmed in its own `AskUserQuestion`. No reason given → ask for it in one line.
+The plan already has `## Review` → say so and stop; its findings stay. Otherwise append:
+
+```markdown
+## Review
+
+> Skipped: YYYY-MM-DD · by the user · <reason>
+```
+
+then today's `Updated` in the status header (`.claude/skills/_status-header.md`). The heading ends
+the wrap-up reminder (`.claude/rules/workspace-update-memory.md` item 0). Hand off with Next: type
+`/wp-module-save-implementation`.
 
 ## Step 1 · Locate the plan
 
