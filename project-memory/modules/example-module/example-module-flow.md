@@ -102,5 +102,5 @@ inherits an edit to this symbol. Filled by `/wp-module-code-trace-flow` Step 3.5
 | | | |
 
 ## Notes
-Traced by: CodeGraph (Step 1.6) | inline | agent — <why> (Step 1.5)
+Traced by: graphify (Step 1.6) | inline | agent — <why> (Step 1.5)
 (Brief — only what genuinely helps someone pick this module up.)
