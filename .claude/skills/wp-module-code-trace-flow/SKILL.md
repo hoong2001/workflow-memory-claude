@@ -58,7 +58,7 @@ Step 1 is done when every entry symbol is confirmed against its definition in so
 
 ### Step 1.5: Decide who traces
 
-graphify available (Step 1.6) → it traces; skip this step. Otherwise, when the `Codebase Onboarding Engineer` agent is among the available agent types, choose who runs Steps 2–3. Not listed → trace inline.
+CodeGraph available (Step 1.6) → it traces; skip this step. Otherwise, when the `Codebase Onboarding Engineer` agent is among the available agent types, choose who runs Steps 2–3. Not listed → trace inline.
 
 | Situation | Who traces |
 |---|---|
@@ -71,17 +71,17 @@ The agent starts with no context and cannot ask the user, so its prompt carries 
 
 The report is a lead list. Open the file of every hop that feeds a cut point or a shared symbol; a hop you did not open is marked `unverified` (Verification Rule). Step 3.5 and everything after it run inline, since they need the whole chain. The flow doc's Notes then carry one line, `Traced by: inline` or `Traced by: agent — <why>`; Step 1.5 is done when that line is written.
 
-### Step 1.6: graphify first, when available
+### Step 1.6: CodeGraph first, when available
 
-graphify is the default tracer when the repo root holds `graphify-out/graph.json` and `graphify` runs from `PATH`. Either is missing → skip to Step 2; the skill runs as written (Step 1.5 included) and nothing needs installing.
+CodeGraph is the default tracer when the repo root holds a `.codegraph/` directory and `codegraph_explore` is among the available tools. Either is missing → skip to Step 2; the skill runs as written (Step 1.5 included) and nothing needs installing.
 
-Rebuild the graph in full with `graphify extract <repo root> --code-only`, the environment variable `GRAPHIFY_BACKEND` set to `none` so no LLM sees the code (`graphify update` can drop a new cross-file edge), then take Step 2 from `graphify callers <Class.Method>` and Step 3 from `graphify callees <Class.Method>`, recording each hop as `file:method`. Every hop is a lead: open its file at the line before recording it, and when the graph and the file disagree, the file wins. Exit 3 means an ambiguous name: retry with `Class.Method` or `FILE:NAME`. The graph has no edge for a call on a variable declared in a `using (...)` header — `using (var uow = new UoW(...))` then `uow.OrderRepo.GetById(...)`, the Service → Repository hop of this stack — nor for dynamic dispatch, DI or reflection: read each method body for its downstream hops, and resolve the rest with `rg` and the file, else `unverified`. The Notes line reads `Traced by: graphify`.
+Call `codegraph_explore` with the confirmed entry symbol and `projectPath` set to the repo root, and take Steps 2–3 from its call paths and verbatim source, recording each hop as `file:method`; the source it shows counts as read. Call it again for any symbol the first answer leaves unresolved. The index can lag the working tree, so when it disagrees with the file, the file wins. A hop it cannot resolve (dynamic dispatch, DI, reflection) falls back to `rg` and the file, else `unverified`. The Notes line reads `Traced by: CodeGraph`.
 
 ### Step 2: Trace upstream to the input boundary
 
 From the entry symbol, follow callers upward to the trigger. Record each hop as `file:method`.
 
-The last hop to a trigger is wiring, which graphify and LSP rarely follow — find it by the trigger's kind:
+The last hop to a trigger is wiring, which CodeGraph and LSP rarely follow — find it by the trigger's kind:
 
 | Trigger | The chain starts at | Find the wiring |
 |---|---|---|
@@ -131,13 +131,14 @@ A saved value runs the same path in reverse, input → column. Step 3.2 is done 
 
 The main path gives you one caller per symbol; this step finds the rest. For **every** shared symbol on the chain (definition above), do a full reference sweep across the whole solution and enumerate **every** call site as `file:method`.
 
-How to sweep — **every shared symbol runs graphify (when available, Step 1.6) and the second source (LSP, `rg` as the fallback); without graphify, the second source alone:**
+How to sweep — **CodeGraph first when available (Step 1.6); the second source (LSP, `rg` as the fallback) covers where the index is weakest. Without CodeGraph, the second source sweeps every shared symbol:**
 
-- **graphify**: `graphify callers <Class.Method>` lists the callers the graph holds, then the `rg` lines it has no edge for (`graph-miss`) — text matches, filtered by hand like any `rg` hit. The graph misses calls on a variable declared in a `using (...)` header (the `uow` of this stack), dynamic dispatch, DI and reflection, so its list is never complete alone.
-- **Merge**: the caller list is the union of both sources. A caller only the second source found is tagged `missed by graphify` and noted in the flow doc's Notes, so the next reader knows how far to trust the graph.
+- **CodeGraph**: one `codegraph_explore` call naming every shared symbol of the chain gives each one's caller count — a count only: the answer is capped, so a symbol can be left out of its summary and a call list ends in `… and N more`. List each symbol's callers in full with the CLI, `codegraph callers <Symbol> -l <count + 10> -p <repo root>` (`-f <file>` when the name has several definitions); a list shorter than `-l` is complete.
+- **Second source** on a symbol when any of these holds: it is a cut point (where the change lands); CodeGraph returned no callers (an empty answer is never "no callers"); it is an interface, virtual or abstract member, event, delegate, or DI-registered type — the index's blind spots. Every other symbol keeps its CodeGraph list, tagged `CodeGraph only`.
+- **Merge**: on a symbol that ran both, the caller list is the union. A caller only the second source found is tagged `missed by CodeGraph` and noted in the flow doc's Notes, so the next reader knows how far to trust the index.
 - **LSP `findReferences`** on the symbol's definition (position on the name itself, not its doc comment or modifiers — read the line first). It resolves by type, so a common name like `Insert` or `Save` returns only this symbol's callers. Measured on a .NET 4.7.2 solution: `rg "\bInsert\s*\("` returned 7 hits for one repository method, of which 2 were real callers and 4 were `List.Insert` or comments.
 - **Fall back to `rg -n "SymbolName"`** when the LSP tool is absent, errors, or returns nothing. An empty LSP answer is never taken as "no callers": check the position, then sweep with `rg` and filter the hits by hand. LSP needs the C# language server `csharp-ls` on `PATH` (`dotnet tool install --global csharp-ls`, used by the `csharp-lsp` Claude Code plugin) and answers only for the solution in the session's working directory.
-- Say which methods backed each caller list (`graphify: 3 + LSP: 1 extra = 4 callers` / `graphify: 2 + graph-miss: 1 = 3 callers` / `LSP: 2 callers` / `rg: 7 hits, 2 callers after filtering`).
+- Say which methods backed each caller list (`CodeGraph only: 3 callers` / `CodeGraph: 3 + LSP: 1 extra = 4 callers` / `LSP: 2 callers` / `rg: 7 hits, 2 callers after filtering`).
 
 - Tag each caller by entry point — the application or project it runs in — so the blast radius is legible.
 - Many callers (say > 15)? List them but cap with a stated count ("28 callers; the 12 in `[Name].Services` shown, rest are views") — never silently truncate.
