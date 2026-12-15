@@ -18,6 +18,7 @@ show. An optional interactive archify diagram is linked here as one line:
 `Diagram: diagrams/<folder>/<file>.html — <type>, <date>`.)
 
 ```mermaid
+%%{init: {"sequence": {"wrap": true, "width": 180}}}%%
 sequenceDiagram
     participant C as (e.g.) order controller
     participant R as (e.g.) order repository

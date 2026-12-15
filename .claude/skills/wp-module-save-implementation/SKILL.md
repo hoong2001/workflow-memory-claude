@@ -91,8 +91,8 @@ Decide the scope of this task's change:
 
 - **Structural change** — a new file/method entered the call chain, an existing one was removed or repurposed, or the main flow path shifted. → Patch only the affected parts of flow.md:
   - **Flow** section (only a doc that still has one): adjust the narrative only where the path actually changed.
-  - **Diagram** section: patch the Mermaid `sequenceDiagram` to match the new call order (add, remove or rename the participants and arrows that changed). A linked archify HTML is not regenerated — add `(outdated: <date>)` to its link line instead.
-  - **Data flow** section (only a doc that has one): patch the `flowchart`, and the Database objects and Files tables when the doc has them, where a table, view, stored procedure or file read or write changed.
+  - **Diagram** section: patch the Mermaid `sequenceDiagram` to match the new call order (add, remove or rename the participants and arrows that changed; a part that passes 7 participants splits, as **Width** in `.claude/rules/workspace-doc-writing-style.md` says). A linked archify HTML is not regenerated — add `(outdated: <date>)` to its link line instead.
+  - **Data flow** section (only a doc that has one): patch the `flowchart` (past 12 nodes it splits, as **Width** in `.claude/rules/workspace-doc-writing-style.md` says), and the Database objects and Files tables when the doc has them, where a table, view, stored procedure or file read or write changed.
   - **Data model** section (only a doc that has one): patch the `erDiagram` where a table, key or relationship changed.
   - **States** section (only a doc that has one): patch the `stateDiagram-v2` where a status value or a transition was added, removed, or moved to another method.
   - **Called files & methods** table: add rows for new `file:method` links, fix the `#` order and the "Role" of any that changed, remove rows for calls that no longer exist.

@@ -46,7 +46,7 @@ that restates the diagram is deleted.
 | Overview | §5 Module Composition | `flowchart` — how the modules depend on each other; a CRUD matrix (table) — which module creates, reads, updates and deletes each data entity |
 | Overview | §6 External Integrations | `flowchart` — what crosses each boundary |
 | `MODULE.md` | Public interface / dependencies | `flowchart` — callers → this module → its dependencies |
-| `<name>-flow.md` | Diagram | `sequenceDiagram` of the main path; a Data flow `flowchart` with its Database objects and Files tables when the module reads or writes a database object or a file |
+| `<name>-flow.md` | Diagram | `sequenceDiagram` of the main path (numbered parts past 7 participants — **Width**); a Data flow `flowchart` with its Database objects and Files tables when the module reads or writes a database object or a file |
 | `<name>-flow.md` | Data model | `erDiagram` — the tables the module reads and writes, keys and relationships; `None` when their structure was not read |
 | `<name>-flow.md` | States | `stateDiagram-v2` per status field — its values and the method that makes each transition; `None` when the module has no status field |
 | Plan | Touch points | `flowchart` — touched files grouped by layer; omitted at ≤2 rows |
@@ -73,6 +73,15 @@ that restates the diagram is deleted.
   layer or group, as in the plan's Class & file map.
 - **Direction:** every `flowchart` is `TB` — a long chain grows taller, never smaller. `LR` only
   when the whole diagram holds ≤2 subgraphs, or is one short chain of ≤5 nodes.
+- **Width — every diagram type:** a renderer shrinks a diagram wider than the page, and its text
+  with it, so every diagram stays narrow:
+  - A long label or message breaks with `<br/>`, or its detail moves to the table under the diagram.
+  - A diagram past its cap — ≤12 nodes, and a `sequenceDiagram` ≤7 participants — splits into parts
+    by layer or phase, each under a `**N · <part>**` line. Parts join by a `Note over` that names the
+    next or previous part (`sequenceDiagram`), or by an end node named after the next part (other types).
+  - Every `sequenceDiagram` opens with `%%{init: {"sequence": {"wrap": true, "width": 180}}}%%`: its
+    messages do not wrap by default and widen the gap between participants instead.
 - **Syntax:** `flowchart`, `sequenceDiagram`, `classDiagram`, `erDiagram` and `stateDiagram-v2` only; ≤12 nodes per diagram, more
-  → split by layer; wrap a node label in double quotes when it holds `()`, `:`, `/` or `|`. A state
+  → split as **Width** says; wrap a node label in double quotes when it holds `()`, `:`, `/` or `|`; a
+  `sequenceDiagram` message holds no `;` (Mermaid ends the statement there and fails on the rest). A state
   is named as its constant, one word; each transition is labelled with the method that makes it.

@@ -164,6 +164,8 @@ shape), rename its H1 to the module, keep its header block and every heading, th
 - **Diagram** — the main path end to end, input → process → output, as a Mermaid `sequenceDiagram`:
   one participant per class/file on the chain, one arrow per call, a dashed return where a value
   comes back. Draw only what the Called files table holds; never add a call it does not list.
+  Past 7 participants, split it into parts by phase, as **Width** in
+  `.claude/rules/workspace-doc-writing-style.md` says.
 - **Data flow** — a Mermaid `flowchart` of the database objects and files the chain reads or
   writes, each tied to the method that touches it, then the **Database objects** table: one row
   per object Step 3 recorded, the objects behind a view or stored procedure included, and the
