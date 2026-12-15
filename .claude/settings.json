@@ -105,6 +105,21 @@
           }
         ]
       }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/project-memory-status.mjs"
+            ],
+            "timeout": 15
+          }
+        ]
+      }
     ]
   }
 }

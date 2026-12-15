@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * PostToolUse: regenerate project-memory/project-memory-status.md — one system-wide table of
+ * PostToolUse / PostToolUseFailure: regenerate project-memory/project-memory-status.md — one system-wide table of
  * every module plan that is not Done. Done plans are left out, so the file grows with live
  * work only and shrinks back as plans close.
  *
@@ -14,6 +14,8 @@
  *   - Write / Edit / MultiEdit whose file_path is project-memory/modules/<m>/plans/<file>.md
  *   - Bash / PowerShell whose command names project-memory/modules or a plans/ folder
  *     (a git mv, a rename, a delete — no file_path to test, and rebuilding is cheap)
+ *   - The same Bash / PowerShell commands on PostToolUseFailure: a chained command whose last
+ *     step exits non-zero may already have edited a plan, and PostToolUse skips failed calls
  *
  * Manual mode — after editing a plan outside Claude, or on a fresh clone:
  *   node .claude/hooks/project-memory-status.mjs --regenerate
@@ -178,7 +180,7 @@ function regenerate() {
   writeIfChanged(OUTPUT, render(plans));
 }
 
-// ---------- hook mode (PostToolUse, stdin) ----------
+// ---------- hook mode (PostToolUse / PostToolUseFailure, stdin) ----------
 
 function touchesPlans(payload) {
   const tool = String(payload.tool_name || '');

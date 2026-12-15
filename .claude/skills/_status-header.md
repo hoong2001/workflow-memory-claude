@@ -105,7 +105,7 @@ it carries two values only:
 - **The document is the single source of truth for its own progress.** No one writes a copy by
   hand. The one derived view is `project-memory/project-memory-status.md` — every module plan not
   `Done`, in one table (Done plans are left out, so it never grows with history), rebuilt by the
-  `PostToolUse` hook `.claude/hooks/project-memory-status.mjs` on each write to a plan. Read it for
+  `PostToolUse` / `PostToolUseFailure` hook `.claude/hooks/project-memory-status.mjs` on each write to a plan. Read it for
   the system-wide picture; never edit it, and when it disagrees with a plan, the plan wins (rebuild
   it with `node .claude/hooks/project-memory-status.mjs --regenerate`). One-off task records and
   interview records are not in it.
