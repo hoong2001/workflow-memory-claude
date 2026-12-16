@@ -33,6 +33,7 @@ project-memory/                        the project's own memory — plain folder
 ├── stack-architecture.md              ← the per-project stack / architecture SSOT
 ├── stack-architecture.next.md         staged, partly-unsealed draft of it — inert until you rename it in (switch by hand)
 ├── project-memory-status.md           every module plan not Done, in one table — hook-generated, never edited
+├── DESIGN.md + design-preview.html    the system's look and feel — created from the frontend skill's templates on the first view work
 ├── overview/
 │   ├── system-overview-spec.md        system-level functional WHAT (one per system; read on demand)
 │   └── references/                    system-wide reference material you provide (docs/images/links) + the whole-system spec
@@ -69,7 +70,7 @@ project-memory/                        the project's own memory — plain folder
 │   ├── workspace-build-loop.md        Step 2 build + decision check + flow check (path-scoped: loads when a code file is read or written)
 │   ├── workspace-tech-mentor.md       engineering judgment: flag risks, root cause, English code
 │   ├── workspace-reduce-coding-mistake.md  guardrails against common LLM mistakes (think first, readability first, KISS / DRY, surgical changes, done-criterion)
-│   ├── workspace-code-style.md        plain syntax, code shape, comments, imports, naming principles (path-scoped: loads when a code file is read or written)
+│   ├── workspace-code-style.md        plain syntax, code shape, comments, imports, naming principles, views → UI/UX standards (path-scoped: loads when a code file is read or written)
 │   ├── workspace-library-docs-first.md  look up library docs (context7) before use — never guess an API
 │   ├── workspace-sql-house-style.md   schema / seed / delivered-script .sql conventions (path-scoped: loads when a .sql file is read or written)
 │   ├── workspace-plan-impl.md        document rules: one task one doc, sweep docs after a convention change, style pointer
@@ -95,7 +96,7 @@ project-memory/                        the project's own memory — plain folder
     ├── wp-module-save-implementation/  save impl record + sync flow (user-invoked)
     ├── wp-retro/  session hit friction? trace it, then fix the environment (check · pointer · rule) — you pick
     ├── wp-writing-for-agents/  how to write steering files (.claude/, CLAUDE.md) — fork of mattpocock/skills, MIT
-    ├── wp-aspnet-mvc-frontend-standards/  frontend coding standards (SSOT)
+    ├── wp-aspnet-mvc-frontend-standards/  frontend coding + UI/UX standards, DESIGN.md template and preview (SSOT)
     ├── wp-repository-unitofwork-pattern/  data-layer pattern (SSOT)
     ├── wp-database-design/  SQL query design, table conventions, one writer per table, and the data model a plan carries
     ├── wp-csharp-gof-design-patterns/  which GoF patterns fit this stack, and the pain each needs before it is used

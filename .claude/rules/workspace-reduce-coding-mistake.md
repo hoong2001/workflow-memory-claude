@@ -46,6 +46,6 @@ Write each criterion as something the user can observe and report back — the t
 
 ## 5. Code style
 
-Plain syntax, code shape, comments, imports and naming:
+Plain syntax, code shape, the UI/UX pointer for views, comments, imports and naming:
 `.claude/rules/workspace-code-style.md` — path-scoped to code files (`.cs`, `.vb`, `.cshtml`, `.js`,
 `.sql`). Not yet in context before the first line of code → read it first.

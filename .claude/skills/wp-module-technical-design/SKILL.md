@@ -29,7 +29,7 @@ Cover at minimum:
 - **Class & file map** — which files are NEW, which are MODIFIED, exact names per the architecture doc's layering and naming rules (e.g. Controller / Service / Repository / Result classes in a layered .NET stack) — a design pattern enters only with its named pain and the user's go (`wp-csharp-gof-design-patterns`), written under Decisions + why
 - **Data model** — when the change creates or alters a table, column, key or index: per table, the columns and types, keys, relationships, the one module that owns (writes) it, which methods read it, and the transaction boundary of each multi-table write — designed per `wp-database-design`, starting from the real definition in `schema/`. Every table the change touches is accounted for; no table change → `None`. A status field the change adds or changes → its values and the method that makes each transition
 - **Data access** — per data-layer method: the query approach (joins, grouping, parameters), which schema tables/views it touches, any performance concern — logic placed on its side of the SQL/Service line per `wp-database-design`
-- **Frontend** — view file, script/component structure, which stack components render which widget (e.g. DataTables / ECharts / Select2 / datepicker)
+- **Frontend** — view file, script/component structure, which stack components render which widget (e.g. DataTables / ECharts / Select2 / datepicker), and the view's look — page layout, the primary action of each block, status colours — taken from the project's `project-memory/DESIGN.md` when one exists
 - **Wiring** — whatever the project needs for the change to actually appear: menu/permission registration, route config, bundle/asset registration
 - **Deployment** — everything a person must do outside the build for the change to work, in order: each `.sql` to run (any module's `schema/`), config key, file to move, service or app to deploy. Every task that adds one of these puts a line here — a running draft that `/wp-module-save-implementation` reconciles into the final go-live list; a change with none writes `None`
 
@@ -157,6 +157,7 @@ Prose after each diagram: ≤3 lines.
 
 - View: ...
 - JS: ... (widget → component mapping)
+- Look: ... (layout, primary action per block, status → colour token from `DESIGN.md`)
 
 ### Wiring
 

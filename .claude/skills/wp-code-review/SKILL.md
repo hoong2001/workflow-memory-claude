@@ -115,6 +115,9 @@ and the fixes already made stay out of every brief: they anchor the reviewer.
   `.claude/rules/workspace-sql-house-style.md`
 - Repository or UnitOfWork code: `.claude/skills/wp-repository-unitofwork-pattern/SKILL.md`
 - `.js` or `.cshtml`: `.claude/skills/wp-aspnet-mvc-frontend-standards/SKILL.md`
+- `.cshtml` or a stylesheet: the **Review checklist** of
+  `.claude/skills/wp-aspnet-mvc-frontend-standards/references/ui-ux-standards.md`, and
+  `project-memory/DESIGN.md` when it exists
 - a design-pattern class (Strategy, Factory, Template Method, Adapter, …): the **Review checklist**
   of `.claude/skills/wp-csharp-gof-design-patterns/SKILL.md`
 

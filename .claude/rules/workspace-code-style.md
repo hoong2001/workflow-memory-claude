@@ -59,6 +59,12 @@ Write the form a debugger steps through line by line:
 Repository code that holds SQL → load `wp-repository-unitofwork-pattern` before the first line: the SQL text is one
 `{UPPER_SNAKE}` template filled by `sql.Replace`.
 
+## Views
+
+A `.cshtml` you write or restyle → read
+`.claude/skills/wp-aspnet-mvc-frontend-standards/references/ui-ux-standards.md` before the first
+line: it opens with the project's `project-memory/DESIGN.md`, whose look every view follows.
+
 ## Comments and imports (every language)
 
 - **Comments.** A comment you write or rewrite opens with today's date as `yyyy.MM.dd`, then gives

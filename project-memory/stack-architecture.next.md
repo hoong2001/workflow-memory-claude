@@ -251,7 +251,7 @@ Dapper query results are wrapped in Result classes. There are no separate DTO or
 
 ### 4.2 Frontend (JavaScript & CSS)
 
-> Frontend coding rules (allowed/forbidden ES6 features, CSS constraints) **and** all frontend how-to patterns live in the **`wp-aspnet-mvc-frontend-standards`** skill — the single source of truth for frontend. This architecture doc owns only §1.2 — the frontend versions and the widget mandates in its Usage column ("ALL tabular data" …) — and the backend rules above. Comment, import and naming-principle rules for every language live in `.claude/rules/workspace-code-style.md` (**Comments and imports**, **Naming**).
+> Frontend coding rules (allowed/forbidden ES6 features, CSS constraints), all frontend how-to patterns **and** the UI/UX rules (`references/ui-ux-standards.md`: contrast, layout, forms, tables, feedback, keyboard) live in the **`wp-aspnet-mvc-frontend-standards`** skill — the single source of truth for frontend. This system's own look (skin, colours, formats) lives in `project-memory/DESIGN.md`, created from that skill's template. This architecture doc owns only §1.2 — the frontend versions and the widget mandates in its Usage column ("ALL tabular data" …) — and the backend rules above. Comment, import and naming-principle rules for every language live in `.claude/rules/workspace-code-style.md` (**Comments and imports**, **Naming**).
 
 ---
 

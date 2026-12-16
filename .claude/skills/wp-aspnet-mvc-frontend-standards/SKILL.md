@@ -1,6 +1,6 @@
 ---
 name: wp-aspnet-mvc-frontend-standards
-description: Frontend standards for this ASP.NET MVC stack (jQuery, Razor, Web API 2.2). Use when writing, reviewing, or changing frontend JavaScript or a view's script, or on any Razor-to-JS / AJAX / form-POST data-flow question (@Model, ViewBag, $.ajax, Store-Then-Bind).
+description: Frontend standards for this ASP.NET MVC stack (jQuery, Razor, Web API 2.2, Bootstrap 3, AdminLTE 2). Use when writing, reviewing, or changing frontend JavaScript or a view's script; a view's markup or look (layout, colours, buttons, forms, tables, toasts, DESIGN.md); or on any Razor-to-JS / AJAX / form-POST data-flow question (@Model, ViewBag, $.ajax, Store-Then-Bind).
 ---
 
 # Frontend Skill — ASP.NET MVC JavaScript Standards
@@ -12,7 +12,15 @@ description: Frontend standards for this ASP.NET MVC stack (jQuery, Razor, Web A
 
 **Done when** every per-view script this task writes or changes follows the Page Structure order,
 Store-Then-Bind in both directions, the Payload Rules, Output Encoding, validation before every
-submit, and a loading state on every AJAX call.
+submit, and a loading state on every AJAX call — and every view it writes or restyles passes the
+review checklist of `references/ui-ux-standards.md`.
+
+## UI/UX — How a View Looks and Behaves
+
+Before writing or restyling any `.cshtml` or stylesheet, read `references/ui-ux-standards.md`
+whole: it opens with the project's `project-memory/DESIGN.md` (created from `assets/` when
+missing), then the rules — AdminLTE's stock colours fail contrast with white text, so its §2 comes
+before any colour choice.
 
 ## Syntax Constraints (ES6 + CSS)
 

@@ -37,7 +37,7 @@ requirement ──────────────┤                       
    (Claude builds, fixes or    repository-unitofwork-pattern (DAL)
     stops to ask; user tests)  database-design (any SQL, tables, keys, ownership)
                                csharp-gof-design-patterns (design / refactor)
-                               aspnet-mvc-frontend-standards (UI)
+                               aspnet-mvc-frontend-standards (UI script + look, DESIGN.md)
                                    │
                                    ▼  last Tasks row ☑
                           code-review  (Spec · Standards · Correctness, three isolated read-only

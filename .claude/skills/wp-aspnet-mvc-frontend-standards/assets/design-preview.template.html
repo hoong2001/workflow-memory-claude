@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<!--
+  Design preview — copy to project-memory/design-preview.html and open it in a browser.
+  Shows the stock Bootstrap 3.4.1 + AdminLTE 2.4.18 components with the PROJECT THEME block
+  applied, and measures every coloured sample live: contrast ratio against WCAG 2.2 4.5:1, and
+  button height against the 24px target size.
+  Keep the PROJECT THEME block in step with project-memory/DESIGN.md §2 and the project's theme
+  stylesheet; the QUIET LOOK block joins the theme stylesheet only when DESIGN.md §1 picks "quiet".
+  Needs internet access for the CDN files.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Design preview</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@2.4.18/dist/css/AdminLTE.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@2.4.18/dist/css/skins/_all-skins.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastr@2.1.4/build/toastr.min.css">
+
+    <!-- ===== PROJECT THEME — copy of the theme stylesheet; values from DESIGN.md §2 ===== -->
+    <style id="project-theme">
+        .skin-blue .main-header .navbar, .skin-blue .main-header .logo { background-color: #317399; }
+        .skin-blue .main-header .navbar .nav > li > a:hover, .skin-blue .main-header .logo:hover { background-color: #2a6282; }
+
+        .btn-primary { background-color: #317399; border-color: #2a6282; }
+        .btn-primary:hover, .btn-primary:active, .btn-primary.hover, .btn-primary:focus { background-color: #2a6282; }
+        .btn-success { background-color: #007d44; border-color: #005e33; }
+        .btn-success:hover, .btn-success:active, .btn-success.hover, .btn-success:focus { background-color: #005e33; }
+        .btn-info { background-color: #007693; border-color: #005d74; }
+        .btn-info:hover, .btn-info:active, .btn-info.hover, .btn-info:focus { background-color: #005d74; }
+        .btn-warning { background-color: #976008; border-color: #7a4e06; }
+        .btn-warning:hover, .btn-warning:active, .btn-warning.hover, .btn-warning:focus { background-color: #7a4e06; }
+        .btn-danger { background-color: #ca3523; border-color: #b02e1e; }
+        .btn-danger:hover, .btn-danger:active, .btn-danger.hover, .btn-danger:focus { background-color: #b02e1e; }
+
+        .bg-light-blue, .label-primary, .modal-primary .modal-body { background-color: #317399 !important; }
+        .bg-green, .callout.callout-success, .alert-success, .label-success, .modal-success .modal-body { background-color: #007d44 !important; }
+        .bg-aqua, .callout.callout-info, .alert-info, .label-info, .modal-info .modal-body { background-color: #007693 !important; }
+        .bg-yellow, .callout.callout-warning, .alert-warning, .label-warning, .modal-warning .modal-body { background-color: #976008 !important; }
+        .bg-red, .callout.callout-danger, .alert-danger, .alert-error, .label-danger, .modal-danger .modal-body { background-color: #ca3523 !important; }
+
+        .form-group.has-success label, .form-group.has-success .help-block { color: #007d44; }
+        .form-group.has-success .form-control, .form-group.has-success .input-group-addon { border-color: #007d44; }
+        .form-group.has-warning label, .form-group.has-warning .help-block { color: #976008; }
+        .form-group.has-warning .form-control, .form-group.has-warning .input-group-addon { border-color: #976008; }
+        .form-group.has-error label, .form-group.has-error .help-block { color: #ca3523; }
+        .form-group.has-error .form-control, .form-group.has-error .input-group-addon { border-color: #ca3523; }
+
+        #toast-container > div { opacity: 1; }
+        .toast-success { background-color: #007d44; }
+        .toast-info { background-color: #007693; }
+        .toast-warning { background-color: #976008; }
+        .toast-error { background-color: #ca3523; }
+
+        .text-light-blue { color: #317399 !important; }
+        .text-green { color: #007d44 !important; }
+        .text-aqua { color: #007693 !important; }
+        .text-yellow { color: #976008 !important; }
+        .text-red { color: #ca3523 !important; }
+        body { color: #333d47; }
+        .content-header > h1, .box:not(.box-solid) > .box-header .box-title, .modal-title { color: #1c2329; }
+
+        .box.box-solid.box-primary > .box-header { background-color: #317399; }
+        .box.box-solid.box-success > .box-header { background-color: #007d44; }
+        .box.box-solid.box-info > .box-header { background-color: #007693; }
+        .box.box-solid.box-warning > .box-header { background-color: #976008; }
+        .box.box-solid.box-danger > .box-header { background-color: #ca3523; }
+        .text-muted { color: #5c6670; }
+
+        .form-control { border-color: #8a8a8a; border-radius: 3px; }
+        .form-control:focus { border-color: #317399; box-shadow: 0 0 0 2px #317399; }
+    </style>
+    <!-- ===== END PROJECT THEME ===== -->
+
+    <!-- ===== QUIET LOOK — add to the theme stylesheet only when DESIGN.md §1 picks "quiet" (body class skin-black-light) ===== -->
+    <style id="look-quiet" media="not all">
+        .content-wrapper { background-color: #f9fafc; }
+        .box, .box.box-default, .box.box-primary, .box.box-info, .box.box-success, .box.box-warning, .box.box-danger, .box.box-solid {
+            box-shadow: none;
+            border: 1px solid #d2d6de;
+        }
+        .skin-black-light .main-header .navbar .nav > li.active > a { color: #317399; box-shadow: inset 0 -3px 0 #317399; }
+    </style>
+    <!-- ===== END QUIET LOOK ===== -->
+
+    <style>
+        /* Preview page only — not part of the theme */
+        .measure { display: inline-block; font-size: 12px; color: #333; background: #fff; padding: 0 4px; margin-top: 4px; }
+        .measure.fail { color: #a94442; font-weight: bold; }
+        .sample { display: inline-block; margin: 0 12px 16px 0; vertical-align: top; }
+        .theme-toggle { margin-bottom: 15px; }
+    </style>
+</head>
+<body class="hold-transition skin-blue layout-top-nav">
+<div class="wrapper">
+    <header class="main-header">
+        <nav class="navbar navbar-static-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <a href="#" class="navbar-brand"><b>Design</b> preview</a>
+                </div>
+                <ul class="nav navbar-nav">
+                    <li><a href="#" class="js-measure-nav">Orders</a></li>
+                    <li class="active"><a href="#">Reports</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="content-wrapper">
+        <div class="container">
+            <section class="content-header">
+                <h1>Design preview <small>Bootstrap 3.4.1 · AdminLTE 2.4.18</small></h1>
+                <ol class="breadcrumb">
+                    <li><a href="#"><i class="fa fa-home"></i> Home</a></li>
+                    <li class="active">Design preview</li>
+                </ol>
+            </section>
+
+            <section class="content">
+                <div class="theme-toggle">
+                    <label><input type="checkbox" id="themeToggle" checked> Apply PROJECT THEME (untick to see the stock colours fail)</label>
+                    &nbsp;&nbsp; Look:
+                    <label><input type="radio" name="look" value="standard" checked> Standard (skin-blue)</label>
+                    <label><input type="radio" name="look" value="quiet"> Quiet (skin-black-light, flat boxes)</label>
+                </div>
+
+                <!-- Buttons -->
+                <div class="box box-primary">
+                    <div class="box-header with-border"><h3 class="box-title">Buttons</h3></div>
+                    <div class="box-body">
+                        <div class="sample"><button type="button" class="btn btn-primary js-measure">Save order</button></div>
+                        <div class="sample"><button type="button" class="btn btn-default js-measure">Cancel</button></div>
+                        <div class="sample"><button type="button" class="btn btn-success js-measure">Approve</button></div>
+                        <div class="sample"><button type="button" class="btn btn-info js-measure">Details</button></div>
+                        <div class="sample"><button type="button" class="btn btn-warning js-measure">Hold</button></div>
+                        <div class="sample"><button type="button" class="btn btn-danger js-measure">Delete order</button></div>
+                        <div class="sample"><button type="button" class="btn btn-primary btn-sm js-measure js-height">.btn-sm</button></div>
+                        <div class="sample"><button type="button" class="btn btn-primary btn-xs js-measure js-height">.btn-xs</button></div>
+                        <div class="sample">
+                            <button type="button" class="btn btn-default js-height" title="Edit order">
+                                <i class="fa fa-pencil" aria-hidden="true"></i><span class="sr-only">Edit order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status surfaces -->
+                <div class="box box-primary">
+                    <div class="box-header with-border"><h3 class="box-title">Labels, alerts, callouts</h3></div>
+                    <div class="box-body">
+                        <div class="sample"><span class="label label-primary js-measure">Draft</span></div>
+                        <div class="sample"><span class="label label-success js-measure">Approved</span></div>
+                        <div class="sample"><span class="label label-info js-measure">Pending</span></div>
+                        <div class="sample"><span class="label label-warning js-measure">On hold</span></div>
+                        <div class="sample"><span class="label label-danger js-measure">Rejected</span></div>
+                        <div class="alert alert-success js-measure">Order SO-1024 saved.</div>
+                        <div class="alert alert-warning js-measure">Stock below reorder level.</div>
+                        <div class="callout callout-danger js-measure">
+                            <h4>2 fields need attention</h4>
+                            <p>Order date and customer are required.</p>
+                        </div>
+                        <div class="callout callout-info js-measure"><p>Prices include tax.</p></div>
+                        <p class="text-muted js-measure">Last updated 15/12/2026 by admin (text-muted on white)</p>
+                        <div class="sample"><span class="text-light-blue js-measure">text-light-blue</span></div>
+                        <div class="sample"><span class="text-green js-measure">text-green</span></div>
+                        <div class="sample"><span class="text-aqua js-measure">text-aqua</span></div>
+                        <div class="sample"><span class="text-yellow js-measure">text-yellow</span></div>
+                        <div class="sample"><span class="text-red js-measure">text-red</span></div>
+                    </div>
+                </div>
+
+                <!-- Small boxes -->
+                <div class="row">
+                    <div class="col-sm-3"><div class="small-box bg-aqua js-measure"><div class="inner"><h3 class="js-measure">150</h3><p>New orders</p></div><div class="icon"><i class="fa fa-shopping-cart"></i></div></div></div>
+                    <div class="col-sm-3"><div class="small-box bg-green js-measure"><div class="inner"><h3 class="js-measure">53</h3><p>Approved</p></div><div class="icon"><i class="fa fa-check"></i></div></div></div>
+                    <div class="col-sm-3"><div class="small-box bg-yellow js-measure"><div class="inner"><h3 class="js-measure">44</h3><p>On hold</p></div><div class="icon"><i class="fa fa-pause"></i></div></div></div>
+                    <div class="col-sm-3"><div class="small-box bg-red js-measure"><div class="inner"><h3 class="js-measure">7</h3><p>Rejected</p></div><div class="icon"><i class="fa fa-times"></i></div></div></div>
+                </div>
+
+                <!-- Solid box: its header is coloured, so its title stays white -->
+                <div class="box box-solid box-primary">
+                    <div class="box-header"><h3 class="box-title js-measure">Solid box (box-solid box-primary)</h3></div>
+                    <div class="box-body">A box whose header carries the primary colour.</div>
+                </div>
+
+                <!-- Form -->
+                <div class="box box-primary">
+                    <div class="box-header with-border"><h3 class="box-title">Form with an error</h3></div>
+                    <form class="form-horizontal">
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label for="customer" class="col-sm-3 control-label">Customer <span aria-hidden="true">*</span><span class="sr-only">required</span></label>
+                                <div class="col-sm-6"><input type="text" class="form-control" id="customer" value="Acme Trading"></div>
+                            </div>
+                            <div class="form-group has-error">
+                                <label for="orderDate" class="col-sm-3 control-label js-measure">Order date <span aria-hidden="true">*</span><span class="sr-only">required</span></label>
+                                <div class="col-sm-6">
+                                    <input type="text" class="form-control" id="orderDate" value="31/12/2025" aria-describedby="orderDateHelp">
+                                    <span class="help-block js-measure" id="orderDateHelp">Order date must be on or after 01/01/2026.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box-footer">
+                            <button type="button" class="btn btn-default">Cancel</button>
+                            <button type="button" class="btn btn-primary pull-right">Save order</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Table -->
+                <div class="box box-primary">
+                    <div class="box-header with-border"><h3 class="box-title">Results</h3></div>
+                    <div class="box-body">
+                        <table class="table table-bordered table-hover">
+                            <thead><tr><th>Order no.</th><th>Date</th><th>Status</th><th class="text-right">Amount</th><th>Actions</th></tr></thead>
+                            <tbody>
+                                <tr><td>SO-1024</td><td>15/12/2026</td><td><span class="label label-success">Approved</span></td><td class="text-right">1,234.50</td>
+                                    <td><div class="btn-group"><button type="button" class="btn btn-default btn-sm" title="Edit SO-1024"><i class="fa fa-pencil" aria-hidden="true"></i><span class="sr-only">Edit SO-1024</span></button><button type="button" class="btn btn-default btn-sm" title="Delete SO-1024"><i class="fa fa-trash" aria-hidden="true"></i><span class="sr-only">Delete SO-1024</span></button></div></td></tr>
+                                <tr><td>SO-1025</td><td>15/12/2026</td><td><span class="label label-danger">Rejected</span></td><td class="text-right">88.00</td>
+                                    <td><div class="btn-group"><button type="button" class="btn btn-default btn-sm" title="Edit SO-1025"><i class="fa fa-pencil" aria-hidden="true"></i><span class="sr-only">Edit SO-1025</span></button><button type="button" class="btn btn-default btn-sm" title="Delete SO-1025"><i class="fa fa-trash" aria-hidden="true"></i><span class="sr-only">Delete SO-1025</span></button></div></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="overlay" id="loadingOverlay" style="display:none"><i class="fa fa-refresh fa-spin"></i></div>
+                    <div class="box-footer">
+                        <button type="button" class="btn btn-default" id="btnLoading">Show loading overlay (2s)</button>
+                        <button type="button" class="btn btn-default" id="btnToastSuccess">Success toast</button>
+                        <button type="button" class="btn btn-default" id="btnToastError">Error toast (sticky)</button>
+                        <button type="button" class="btn btn-danger pull-right" data-toggle="modal" data-target="#confirmModal">Delete order</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<!-- Confirm dialog -->
+<div class="modal fade" id="confirmModal" tabindex="-1" role="dialog" aria-labelledby="confirmTitle">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+                <h4 class="modal-title" id="confirmTitle">Delete order SO-1024?</h4>
+            </div>
+            <div class="modal-body"><p>The order and its 3 lines are deleted. This cannot be undone.</p></div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" id="btnConfirmCancel">Keep order</button>
+                <button type="button" class="btn btn-danger" data-dismiss="modal">Delete order</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/toastr@2.1.4/build/toastr.min.js"></script>
+<script>
+    // 1. CONSTANTS
+    const MIN_TEXT_CONTRAST = 4.5;
+    const MIN_TARGET_SIZE = 24;
+    const ERROR_TOAST_OPTIONS = { timeOut: 0, extendedTimeOut: 0, closeButton: true };
+
+    // 3. INITIALIZATION
+    $(document).ready(function () {
+        initPage();
+    });
+
+    function initPage() {
+        bindEvents();
+        measureAll();
+    }
+
+    // 5. EVENT HANDLERS
+    function bindEvents() {
+        $('#themeToggle').on('change', handleThemeToggle);
+        $('input[name="look"]').on('change', handleLookChange);
+        $('#btnLoading').on('click', handleLoadingClick);
+        $('#btnToastSuccess').on('click', function () { toastr.success('Order SO-1024 saved.'); });
+        $('#btnToastError').on('click', function () { toastr.error('Order SO-1024 was not saved: the period is closed.', '', ERROR_TOAST_OPTIONS); });
+        $('#confirmModal').on('shown.bs.modal', function () { $('#btnConfirmCancel').trigger('focus'); });
+    }
+
+    // A style block is switched through its media attribute: 'all' applies it, 'not all' ignores it
+    function handleThemeToggle() {
+        const isOn = $(this).is(':checked');
+        $('#project-theme').attr('media', isOn ? 'all' : 'not all');
+        refreshFormControls();
+        measureAll();
+    }
+
+    function handleLookChange() {
+        const isQuiet = $('input[name="look"]:checked').val() === 'quiet';
+        $('#look-quiet').attr('media', isQuiet ? 'all' : 'not all');
+        $('body').toggleClass('skin-black-light', isQuiet).toggleClass('skin-blue', !isQuiet);
+        refreshFormControls();
+        measureAll();
+    }
+
+    // Chrome keeps an input's old border colour after a style block is switched; hiding and
+    // re-showing each input makes it take the new rules (seen in Chromium via Playwright, 2026-12-16)
+    function refreshFormControls() {
+        $('.form-control').each(function () {
+            this.style.display = 'none';
+            void this.offsetHeight;
+            this.style.display = '';
+        });
+    }
+
+    function handleLoadingClick() {
+        const $overlay = $('#loadingOverlay');
+        $overlay.show();
+        setTimeout(function () { $overlay.hide(); }, 2000);
+    }
+
+    // 8. UI BINDING
+    function measureAll() {
+        $('.measure').remove();
+        $('.js-measure').each(function () {
+            const fg = parseRgb(getComputedStyle(this).color);
+            const bg = parseRgb(findBackground(this));
+            const ratio = contrastRatio(fg, bg);
+            const isContrastPass = ratio >= MIN_TEXT_CONTRAST;
+            let isPass = isContrastPass;
+            let text = 'contrast ' + ratio.toFixed(2) + ':1 ' + (isContrastPass ? 'pass' : 'FAIL');
+            if ($(this).hasClass('js-height')) {
+                text += heightText(this);
+                isPass = isPass && this.getBoundingClientRect().height >= MIN_TARGET_SIZE;
+            }
+            appendMeasure(this, text, isPass);
+        });
+        $('.js-height').not('.js-measure').each(function () {
+            appendMeasure(this, heightText(this).replace(' · ', ''), this.getBoundingClientRect().height >= MIN_TARGET_SIZE);
+        });
+        measureNavigation();
+    }
+
+    // The header link is measured into the page body: a note inside the fixed-height navbar would break it
+    function measureNavigation() {
+        const link = $('.js-measure-nav')[0];
+        const ratio = contrastRatio(parseRgb(getComputedStyle(link).color), parseRgb(findBackground(link)));
+        const isPass = ratio >= MIN_TEXT_CONTRAST;
+        const $note = $('<span class="measure"></span>')
+            .text('Header link: contrast ' + ratio.toFixed(2) + ':1 ' + (isPass ? 'pass' : 'FAIL'))
+            .toggleClass('fail', !isPass);
+        $('.theme-toggle').append($note);
+    }
+
+    function appendMeasure(element, text, isPass) {
+        const $note = $('<span class="measure"></span>').text(text).toggleClass('fail', !isPass);
+        if ($(element).is('button, .label')) {
+            $(element).after($note);
+        } else {
+            $(element).append($note);
+        }
+    }
+
+    function heightText(element) {
+        const height = element.getBoundingClientRect().height;
+        return ' · height ' + height.toFixed(0) + 'px ' + (height >= MIN_TARGET_SIZE ? 'pass' : 'FAIL');
+    }
+
+    // 9. UTILITIES
+    function findBackground(element) {
+        let node = element;
+        while (node && node.nodeType === 1) {
+            const color = getComputedStyle(node).backgroundColor;
+            // A semi-transparent tint (e.g. AdminLTE's active nav item) is skipped: the solid colour under it decides the contrast closely enough
+            const isSolid = color && color.indexOf('rgba') !== 0;
+            if (isSolid) {
+                return color;
+            }
+            node = node.parentNode;
+        }
+        return 'rgb(255, 255, 255)';
+    }
+
+    function parseRgb(value) {
+        const parts = value.match(/\d+(\.\d+)?/g).map(Number);
+        return parts.slice(0, 3);
+    }
+
+    function relativeLuminance(rgb) {
+        const channels = rgb.map(function (c) {
+            const s = c / 255;
+            return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    }
+
+    function contrastRatio(fg, bg) {
+        const light = Math.max(relativeLuminance(fg), relativeLuminance(bg));
+        const dark = Math.min(relativeLuminance(fg), relativeLuminance(bg));
+        return (light + 0.05) / (dark + 0.05);
+    }
+</script>
+</body>
+</html>
