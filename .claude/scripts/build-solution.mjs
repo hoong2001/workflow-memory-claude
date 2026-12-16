@@ -12,6 +12,10 @@
  * Configuration|Platform (e.g. Release x86). Platform is passed as given ("Any CPU" for a .sln,
  * "AnyCPU" or "x86" for a project file).
  *
+ * After a green compile it runs the --scan mode of the two SQL hooks over the project: an edit made by a
+ * script or the shell never reaches a Write/Edit hook. A sql-comment-check hit fails the build; the
+ * sql-concat-check total is printed only, because old queries already hit it.
+ *
  * Exit codes: 0 = build green · 1 = errors or a failed step (compile lines read `file.cs(line,col): error CSxxxx`)
  *             2 = environment problem (no .sln, msbuild not on PATH) —
  *                 the build falls back to the user.
@@ -27,6 +31,15 @@ const [slnArg, configuration = 'Debug', platform] = process.argv.slice(2);
 function envError(message) {
   console.log(`ERROR: ${message}`);
   process.exit(2);
+}
+
+// Fails open like the hooks themselves: a missing or broken hook is reported and never fails the build.
+function scanWithHook(hookFile) {
+  const scan = spawnSync(process.execPath, [join(ROOT, '.claude/hooks', hookFile), '--scan', ROOT], { encoding: 'utf8' });
+  const output = (scan.stdout || '').trim();
+  const total = /(\d+) hit\(s\)$/.exec(output);
+  if (!total) return { hits: 0, summary: 'scan did not run', output };
+  return { hits: Number(total[1]), summary: total[0], output };
 }
 
 let solution = slnArg && resolve(slnArg);
@@ -57,6 +70,15 @@ if (run.error) envError(`could not start MSBuild: ${run.error.message}`);
 
 console.log('-'.repeat(40));
 if (run.status === 0) {
+  const commentScan = scanWithHook('sql-comment-check.mjs');
+  const concatScan = scanWithHook('sql-concat-check.mjs');
+  console.log(`SQL comment check: ${commentScan.summary}`);
+  console.log(`SQL concat check : ${concatScan.summary} (old queries included; a rise is new code)`);
+  if (commentScan.hits > 0) {
+    console.log(commentScan.output);
+    console.log('BUILD FAILED (SQL comment check) — the lines above read: path\\file.cs:line: code');
+    process.exit(1);
+  }
   console.log('BUILD SUCCEEDED');
   process.exit(0);
 }

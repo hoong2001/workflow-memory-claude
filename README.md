@@ -63,7 +63,7 @@ project-memory/                        the project's own memory — plain folder
 │   ├── template-update-check.mjs      SessionStart: says when the master template has a newer version — run /wp-update-from-master
 │   └── idea-interview-hint.mjs        SessionStart: one line pointing at /wp-interview, every session
 ├── scripts/
-│   ├── build-solution.mjs             Claude's build step (how it runs and what it hands back: workspace-build-loop.md)
+│   ├── build-solution.mjs             Claude's build step, then a scan by the two SQL hooks (how it runs and what it hands back: workspace-build-loop.md)
 │   └── sync-from-master.mjs           /wp-update-from-master's report, copy and alignment scan, run from the fresh master clone
 ├── rules/                             behavioral rules (each loads at launch unless path-scoped)
 │   ├── workspace-workflow.md          the 3-step development workflow

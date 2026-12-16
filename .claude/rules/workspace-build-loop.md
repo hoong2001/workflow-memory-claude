@@ -28,7 +28,7 @@ fails → stop and ask.
 | Claude handles, then rebuilds | Claude stops — the user steps in |
 |---|---|
 | Compile errors in code this task wrote or changed — first errors first, later ones are often cascades | An error in code this task never touched — someone else's breakage, not this task's to rewrite |
-| Warnings in new code (unused variable, unreachable code) | Missing NuGet packages and no `nuget.exe` → restore once in Visual Studio |
+| Warnings in new code (unused variable, unreachable code); a SQL comment check hit or a risen SQL concat total, in code this task changed | Missing NuGet packages and no `nuget.exe` → restore once in Visual Studio |
 | Missing NuGet packages, when `nuget.exe` is on `PATH` → `nuget restore <sln>` | A copy or file-lock error under `bin\` → Visual Studio or IIS Express holds the DLL; stop debugging |
 | | A missing assembly reference, a `MSB3277` version conflict, or a `Web.config` / `.csproj` change the fix would need |
 | | Exit `2` → put `msbuild` on `PATH` or name the `.sln`; never guess a path |
