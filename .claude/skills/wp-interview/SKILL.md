@@ -136,6 +136,7 @@ maps the result to its command.
 | The goal lands as | Route |
 |---|---|
 | A brand-new system, or a new area spanning several modules of a live one | `/wp-system-spec-discuss` → `/wp-system-overview-spec-generator`, then each module through `/wp-module-plan-discuss` |
+| Understanding a system taken over with only its source code | `/wp-system-reverse-spec` → `/wp-system-overview-spec-generator` |
 | A change to an existing module, code location known | `/wp-module-plan-discuss` |
 | A change to an existing module, location unknown | `/wp-module-code-trace-flow`, then `/wp-module-plan-discuss` |
 | A one-off output — the system keeps nothing | `/wp-task-record` — it does the work, then records it |

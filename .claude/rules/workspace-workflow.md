@@ -10,6 +10,7 @@ asks for the requirement and offers the on-ramps:
 It can arrive in any form — read it, confirm, then route:
 - **An idea or a problem, not yet a requirement** → `/wp-interview`; it ends in a confirmed goal routed to one of the entries below.
 - **Whole-system spec** (format: `.claude/skills/_system-spec-template.md`) → `project-memory/overview/references/`, then the bootstrap (below). None exists and the system needs one → tell the user to run `/wp-system-spec-discuss` first.
+- **A running system taken over with only its source code** — no overview, no docs → tell the user to run `/wp-system-reverse-spec`, before the app is first started; it writes the spec, then the bootstrap (below).
 - **Module-level requirement** — a feature doc, or a goal stated directly, clear or fuzzy → any doc into the module's `references/`, then `/wp-module-plan-discuss` (lands in `plans/`; module work never needs a spec).
 - **Supporting material** → system-wide: `project-memory/overview/references/`; several modules, none owns it: `project-memory/docs/`; one module: its `references/`. Any `.sql` → that module's `schema/`.
 
@@ -36,7 +37,7 @@ Branch first, then act, saving as you go:
 | Branch | Module state | First action |
 |---|---|---|
 | **A Existing module** | already has flow / plans / impl | read BOTH `MODULE.md` (rules first) and `<name>-flow.md` (then the map), grep each `file:method` of its `Called files & methods` table in the code — a missing one means the map is stale: run `/wp-module-code-trace-flow` first — then check for unfinished work (below) before starting anything new |
-| **B Legacy code** | code exists, no docs | ask me for an entry point → `/wp-module-code-trace-flow` to extract the flow |
+| **B Legacy code** | code exists, no docs | take the entry point from `project-memory/overview/references/inventory-*.md` when one exists, else ask me for it → `/wp-module-code-trace-flow` to extract the flow. The whole system has no docs → Step 1, taken-over system |
 | **C Brand-new module** | folder doesn't exist yet | scaffold `project-memory/modules/<name>/` (copy the example-module template per its `MODULE.md` header note) → `/wp-module-plan-discuss` for requirements + plan (lands in `plans/`). *(For a brand-new system, this branch is run once per module derived in Step 1 bootstrap.)* |
 | **D One-off task** | no module involved — the system keeps nothing afterwards | remind the user to type `/wp-task-record` — at the start it clarifies the task, does it and records it; for work already done, when it finishes or stops on a blocker → one isolated folder `project-memory/tasks/<date>-<slug>/` holding `TASK.md` + its `.sql`, output and material. Skip Step 3 entirely; that folder IS the record. |
 

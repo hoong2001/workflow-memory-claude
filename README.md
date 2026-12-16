@@ -88,6 +88,7 @@ project-memory/                        the project's own memory — plain folder
     ├── README.md                      skills map: order, when to use each, trigger tiers (not a skill)
     ├── wp-interview/   only an idea or a problem? interview it into a confirmed goal, then route it
     ├── wp-system-spec-discuss/   no system spec yet? discuss one into existence (system scope only)
+    ├── wp-system-reverse-spec/   took over a system with only its source? evidence inventory + run-safety check + spec
     ├── wp-system-overview-spec-generator/  spec → overview + scaffold modules (bound to the workflow)
     ├── wp-module-plan-discuss/   talk a module goal into a work-ready plan (gap detection scales depth)
     ├── wp-module-technical-design/  append "Technical Design" + "Tasks" (vertical slices when needed) to the SAME plan file
@@ -171,7 +172,7 @@ it is the failure this layout exists to prevent.
 
 Defined in `.claude/rules/workspace-workflow.md` (always-on; the build, decision check and flow check in `.claude/rules/workspace-build-loop.md`, path-scoped to code files):
 
-1. **Requirement in** — bring the requirement (only an idea or a problem so far → `/wp-interview` turns it into a confirmed goal first / a whole-system spec in the format of `.claude/skills/_system-spec-template.md`, none yet → `/wp-system-spec-discuss`, then `/wp-system-overview-spec-generator` bootstraps a new system or expands a live one / stated directly, optionally naming the module + files / or any goal, clear or fuzzy, via `/wp-module-plan-discuss` — its gap detection scales the discussion depth). Claude extracts what + why and identifies the target module + state.
+1. **Requirement in** — bring the requirement (only an idea or a problem so far → `/wp-interview` turns it into a confirmed goal first / a whole-system spec in the format of `.claude/skills/_system-spec-template.md`, none yet → `/wp-system-spec-discuss`, then `/wp-system-overview-spec-generator` bootstraps a new system or expands a live one / a running system with only its source code → `/wp-system-reverse-spec` writes that spec from the code / stated directly, optionally naming the module + files / or any goal, clear or fuzzy, via `/wp-module-plan-discuss` — its gap detection scales the discussion depth). Claude extracts what + why and identifies the target module + state.
 2. **Core loop** — branch by module state (A existing — open BOTH `MODULE.md` and `<name>-flow.md`, then grep the plan headers in `plans/` for work left unfinished / B legacy / C new / D one-off task, where the system keeps nothing afterwards → `/wp-task-record`, and Step 3 is skipped) → code → build → test (Claude builds, handles what the build hits when the fix stays inside the task's own code, stops and asks for the rest, and reports both; before the test it checks the changed files against the module's recorded decisions, ruled-out options and Local conventions and stops on a conflict; the user runs the test, Claude fixes from the reported results) → save on every change, the plan's status header included.
 3. **Wrap up** — update memory per `workspace-update-memory.md` (review, impl record, gotchas, plan, index).
 
@@ -204,14 +205,14 @@ skills-dir plugin whose name matches an installed one is not loaded.
 
 - Every rule in `.claude/rules/` without `paths:` frontmatter loads at launch, so it costs context every turn — keep them tight. `workspace-update-memory.md`, `workspace-doc-writing-style.md`, `workspace-sql-house-style.md`, `workspace-build-loop.md`, and `workspace-code-style.md` are path-scoped: each loads when Claude reads or writes a matching file. The `@import` list in `CLAUDE.md` is an index; removing a line disables nothing — to disable a rule, move it out of `.claude/rules/`.
 - `stack-architecture.md` is `@import`ed too: hard constraints stay always-on so Claude never suggests off-stack code.
-- Eleven skills are user-invoked — Claude never runs them; type the command yourself: `/wp-code-review`, `/wp-module-save-implementation`, `/wp-task-record`, `/wp-retro`, `/wp-system-spec-discuss`, `/wp-system-overview-spec-generator`, `/wp-update-from-master`, `/wp-secret-scan`, `/wp-connstr-check`, `/wp-nlog-check`, `/wp-packageref-to-packages-config`. Trigger tiers: `.claude/skills/README.md` → Trigger convention.
+- Twelve skills are user-invoked — Claude never runs them; type the command yourself: `/wp-code-review`, `/wp-module-save-implementation`, `/wp-task-record`, `/wp-retro`, `/wp-system-spec-discuss`, `/wp-system-reverse-spec`, `/wp-system-overview-spec-generator`, `/wp-update-from-master`, `/wp-secret-scan`, `/wp-connstr-check`, `/wp-nlog-check`, `/wp-packageref-to-packages-config`. Trigger tiers: `.claude/skills/README.md` → Trigger convention.
 
 ## Skill dependencies (important when copying)
 
 All skills the workflow invokes are **project-bound** — they live in `.claude/skills/` and travel
 with the folder:
 
-- the module chain: `wp-interview`, `wp-system-spec-discuss`, `wp-system-overview-spec-generator`,
+- the module chain: `wp-interview`, `wp-system-spec-discuss`, `wp-system-reverse-spec`, `wp-system-overview-spec-generator`,
   `wp-module-plan-discuss`, `wp-module-code-trace-flow`, `wp-module-technical-design`,
   `wp-code-review` (with its subagent `.claude/agents/wp-code-reviewer.md`),
   `wp-module-save-implementation`, `wp-retro`;

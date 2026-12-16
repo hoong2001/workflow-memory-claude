@@ -4,7 +4,8 @@
 ══════════════════════════════════════════════════════════════════
 　Whole-system spec · the input to /wp-system-overview-spec-generator (the bootstrap).
 　Saved as project-memory/overview/references/spec-<YYYY-MM-DD>-<slug>.md: copy this template
-　(.claude/skills/_system-spec-template.md) and fill it in, or let /wp-system-spec-discuss write it.
+　(.claude/skills/_system-spec-template.md) and fill it in, or let /wp-system-spec-discuss write it;
+　/wp-system-reverse-spec writes it from the source code of a system taken over without one.
 　
 　Sections marked (required) are filled before the bootstrap runs. Every other section is filled
 　or left as (TBD — <what is still needed>).
@@ -72,7 +73,7 @@
 
 ### 9.2 Modules and data ownership
 <!-- Per module: the §4 capabilities it owns · the §5 data it owns, one owner per entity · the
-     modules it depends on. -->
+     modules it depends on. Reverse-engineered from code: every module that writes the entity. -->
 - (TBD)
 
 ### 9.3 Entry points and jobs

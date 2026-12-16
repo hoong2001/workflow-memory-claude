@@ -21,7 +21,8 @@ points at — it may be production:
   and in the command; documents and chat lines carry the connection-string key
   (`.claude/rules/workspace-no-secrets.md`).
 - **Catalog only** — `SELECT` on catalog views: `sys.objects`, `sys.columns`, `sys.indexes`,
-  `sys.sql_modules`, `sys.foreign_keys`, `INFORMATION_SCHEMA`, `OBJECT_DEFINITION`. A data table
+  `sys.sql_modules`, `sys.triggers`, `sys.foreign_keys`, `INFORMATION_SCHEMA`, `OBJECT_DEFINITION`, and
+  for SQL Agent jobs `msdb.dbo.sysjobs`, `sysjobsteps`, `sysjobschedules`, `sysschedules`. A data table
   is read only when the calling skill's task is about its rows and the user's yes named that table.
 - **Save what was read** — each definition goes to the module's `schema/` as `.sql`, so the next
   run reads the file.

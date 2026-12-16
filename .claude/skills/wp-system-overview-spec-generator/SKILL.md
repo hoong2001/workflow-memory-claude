@@ -29,15 +29,28 @@ overview.
 ### Step 0 — Confirm this is a system bootstrap (or a system expansion re-run)
 The entry bar is the sections `.claude/skills/_system-spec-template.md` marks (required). A spec in
 another shape (an external PRD) passes when the material for those sections can be mined from it.
-Short of the bar, stop and tell the user to run `/wp-system-spec-discuss` (discuss the spec into existence) instead of forcing a build.
+Short of the bar, stop and tell the user to run `/wp-system-spec-discuss` (discuss the spec into existence) instead of forcing a build. The system already runs and only its source code exists → `/wp-system-reverse-spec` writes the spec instead.
 
-Two run modes, same procedure:
+Three run modes, same procedure:
 - **First bootstrap** — no overview filled yet, no real modules exist.
 - **Expansion re-run** — the system is live and a new expansion spec arrives. The overview is
   updated **in place** (§4/§5 grow; it stays ONE file per system).
+- **Takeover** — the spec came from `/wp-system-reverse-spec` (its statements carry `observed` /
+  `inferred` / `unknown` / `confirmed`, and an `inventory-*.md` sits beside it). A first bootstrap over code that
+  already exists, with these differences:
+  - Step 3: `unknown` is an answer, already asked once → write `(TBD — <who or what settles it>)` and
+    continue. An `inferred` statement keeps that word in the overview; `observed` and `confirmed` ones drop the mark.
+  - Step 4: the conformance scan has settled the stack → Step 6 (a) reports its outcome and the
+    **Current mode** in place of the two lists.
+  - Step 7: a module's `MODULE.md` gets the spec line plus `Entry points: <inventory path> — rows
+    <E…>`; Local conventions stay empty until work first touches the module
+    (`project-memory/stack-architecture.md` §0). Each definition in `references/schema-<date>-<slug>/`
+    moves to the `schema/` of the module that owns the object; one with no single owner stays.
+  - Step 8: Next = `/wp-module-code-trace-flow` on the module the user must change first, starting
+    from its inventory rows.
 
 ### Step 1 — Load the skeleton
-First bootstrap → read `assets/system-overview-spec.template.md`. Expansion re-run → read the live
+First bootstrap or takeover → read `assets/system-overview-spec.template.md`. Expansion re-run → read the live
 `project-memory/overview/system-overview-spec.md` instead; its filled lines stay unless the new spec
 changes them, and §4/§5 grow. Either way: preserve every heading and every `<!-- ... -->`
 governance comment verbatim, and replace only `(TBD)` / placeholder lines or lines the new spec
@@ -150,7 +163,8 @@ Step 4; the rest of System Design, Data and Acceptance Checks are reached throug
   report, not into the overview.
 - The architecture doc was **not** auto-edited; any change to it was the user's explicit decision.
 - §4 capabilities and §5 modules are consistent — every module traces back to capabilities.
-- Every row of the §5 CRUD matrix has exactly one module holding C, U or D, or says `(TBD — owner)`.
+- Every row of the §5 CRUD matrix has exactly one module holding C, U or D, or says `(TBD — owner)`; after a
+  takeover, a row with several writers shows them all, as the code is.
 - Every signed-off NEW module is both **scaffolded** and **registered in the Module Map**, and §5
   reflects the same set.
 - Every NEW module, and every EXISTING one this run touched, has a `Source spec:` line naming its

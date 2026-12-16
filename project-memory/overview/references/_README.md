@@ -9,8 +9,12 @@ architecture diagrams, domain docs, external standards, vendor specs, whole-syst
 - Drop files straight in, images included. Keep original filenames.
 - **The whole-system spec** lands here as `spec-<YYYY-MM-DD>-<slug>.md` — the input to
   `/wp-system-overview-spec-generator`. Write your own from `.claude/skills/_system-spec-template.md`,
-  or run `/wp-system-spec-discuss` to talk one into being. It stays after the bootstrap: each
+  or run `/wp-system-spec-discuss` to talk one into being; for a system taken over with only
+  its source code, `/wp-system-reverse-spec` writes it. It stays after the bootstrap: each
   module's `MODULE.md` points back to the capabilities it owns.
+- **The system inventory** — `inventory-<YYYY-MM-DD>-<slug>.md`, written by `/wp-system-reverse-spec`:
+  the source evidence (`file:line`) behind that spec, how to run the system safely, and the
+  **For a person to fill** table. Write answers there, then run the skill again to fold them in.
 - Module-specific references go in that module's `project-memory/modules/<name>/references/` instead.
 - Files several modules share but none owns go in `project-memory/docs/`.
 

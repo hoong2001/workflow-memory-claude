@@ -36,7 +36,7 @@ The shape to recover is always: **input → process → output.**
 Before touching the codebase, ask the user **what change they intend** — this is what makes the final "where to cut" section useful instead of a generic file dump.
 
 - Ask it through the **Question pattern** (`.claude/skills/_shared-conventions.md`): options such as add a display field · change a behavior · fix a bug in this flow · extend an output, with the one the user's words point to marked recommended.
-- Also confirm the **entry symbol** to trace from (the feature/method name, or the trigger file) if not already clear.
+- Also confirm the **entry symbol** to trace from (the feature/method name, or the trigger file) if not already clear. The user does not know it and `project-memory/overview/references/inventory-*.md` exists → offer its Entry points rows for this module as the options.
 - Ask for an **optional scope hint** — a starting file, module, or directory. If given, it narrows the search; if not, proceed with a codebase-wide grep. Never demand it: not knowing where to look is the exact problem this skill solves.
 - If the user says "just map it, no specific change yet" — accept it, skip the cut-recommendation tailoring, and deliver only the flow doc.
 
