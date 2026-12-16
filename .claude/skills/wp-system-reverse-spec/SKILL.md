@@ -42,6 +42,9 @@ run: until Step 2 is done nobody knows what they write to. The compile in Step 3
 - `project-memory/stack-architecture.md` §0 says `greenfield` → a taken-over system is not: run
   `.claude/adoption-conformance-scan.md` first. Stack deviations belong to that scan's report; the
   inventory carries none.
+- Module documents already cover part of the system → finish Steps 1–4 without them, then compare: what
+  they know and the sweep missed becomes a row citing the document; where the two disagree, the code
+  wins and the stale document is named in the handoff.
 - Ask for any material beside the code: a manual, a screenshot, a database script, a server login
   note, an old email. None is a normal answer.
 
@@ -84,6 +87,9 @@ behind every row.
   triggers and SQL Agent jobs, which the source never names. Not readable → `unknown`, with a
   **For a person to fill** row for the triggers and jobs. No module exists yet, so the definitions are saved to
   `project-memory/overview/references/schema-<date>-<slug>/`, a credential inside one masked as `***`.
+- **A suspected defect** met on the way (a check that does not stop the action, a swallowed error, a
+  write with no owner) becomes a **Findings** row, with the test that would prove it. The sweep records;
+  fixing is later work.
 - **A hard-coded credential** is recorded by `file:line` alone, as a fixed value to rotate.
 
 Done when every source in the table reads `swept`, `none found` or `blocked — <why>` in
@@ -152,6 +158,9 @@ with its reason (or `no basis to guess`), and an empty Answer. It takes every `u
 Name who or what would settle each: a past maintainer from the history, the person who uses a screen
 daily, the server administrator, the production server itself.
 
+One question is always in the table, since no source can show it: **which other systems read or write
+this database directly?** The logins and permissions on the live database settle it.
+
 ## Step 6 · Write the spec and hand off
 
 Fill a copy of `.claude/skills/_system-spec-template.md`, with these differences:
@@ -162,11 +171,12 @@ Fill a copy of `.claude/skills/_system-spec-template.md`, with these differences
 - **Acceptance Checks** — what the current code does with a given input: the baseline a later change
   is compared with. One that has an outward effect says so.
 - **Implementation Decisions** — choices visible in the code, each with its reason `unknown` unless
-  recorded somewhere.
+  recorded somewhere; then the Findings, one line each, as possible defects.
 
 Handoff (**Handoff** in `.claude/skills/_shared-conventions.md`): Done = the two paths, the counts of
 observed / inferred / unknown, the build result. Attention = the run-safety verdict when it is not
-"Safe to run as is", an incomplete source, every `unplaced` entry point. You now = fill the
+"Safe to run as is", an incomplete source, every `unplaced` entry point, the most
+serious Findings. You now = fill the
 Answer column of `<inventory path>` → **For a person to fill** (N rows), or pass it to whoever knows;
 a few rows are enough, and the top three are quoted in the reply. Next = type
 `/wp-system-reverse-spec` again to fold the answers in, or go straight to
@@ -280,6 +290,11 @@ Write in the Answer column, in any language; "I don't know" is a useful answer.
 | # | Value (a credential: location only) | What it decides | Expires or breaks when | Evidence |
 |---|---|---|---|---|
 | V1 | | | | |
+
+## Findings
+| # | Suspected defect | Why it matters | The test that proves it | Evidence |
+|---|---|---|---|---|
+| N1 | | | | |
 
 ## History
 | # | Finding | Evidence |
