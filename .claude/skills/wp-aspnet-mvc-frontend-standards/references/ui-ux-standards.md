@@ -110,7 +110,7 @@ never show.
 - Select2 and Bootstrap Datepicker inputs keep their `<label for>` pointing at the underlying
   input; formats are shown in the label or `.help-block` (`DD/MM/YYYY`). `[W 3.3.2]` `[H 6]`
 
-## 6 · Tables (DataTables 2.0.7)
+## 6 · Tables (DataTables 2.1.6)
 
 - Two distinct empty messages: `language.emptyTable` ("No orders yet") when the table has no rows,
   `language.zeroRecords` ("No orders match these filters") after filtering. `[H 1]` `[H 9]`

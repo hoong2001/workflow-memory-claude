@@ -53,7 +53,7 @@ procedure in `.claude/adoption-conformance-scan.md` (read on demand at adoption 
 | Framework | ASP.NET MVC 5, Web API 2.2 | Web framework | |
 | Runtime | .NET Framework 4.8 | Runtime environment | Built into Windows Server 2022 |
 | Database | SQL Server 2022 | Database server | |
-| Dapper.NET | 1.50.5 | Data access | |
+| Dapper.NET | 1.60.6 | Data access | |
 | RestSharp | 106.15.0 | External API calls | |
 | NPOI | 2.6.2 | Excel file generation | |
 | Npoi.Mapper | 6.2.1 | Excel object mapping | |
@@ -72,7 +72,7 @@ procedure in `.claude/adoption-conformance-scan.md` (read on demand at adoption 
 | Markup | HTML5 | Page structure | |
 | JavaScript | ES6 (limited) | Frontend logic | |
 | jQuery | 3.6 | DOM manipulation & AJAX | ALL DOM manipulation and AJAX calls |
-| DataTables | 2.0.7 | Tabular data | ALL tabular data |
+| DataTables | 2.1.6 | Tabular data | ALL tabular data |
 | jsTree | 3.3.17 | Tree / hierarchical view | ALL tree / hierarchical data displays |
 | ECharts | 6.0.0 | Data visualization | ALL charts and graphs |
 | Bootstrap Datepicker | 1.10.0 | Date input fields | ALL date inputs |
