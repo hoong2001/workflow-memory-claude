@@ -15,12 +15,15 @@
 - **brownfield** — existing system with a different or mixed architecture. Hard rules govern
   NEW code only. When modifying existing code, match local style; never rewrite old code to
   satisfy these rules unless explicitly asked. Module-level deviations are recorded in that
-  module's `MODULE.md` (Local conventions / Known gotchas) as you touch them — never here,
-  and never via an up-front whole-system survey. Exception: security-critical rules
-  (e.g. parameterized SQL) apply to ALL code, old and new.
+  module's `MODULE.md` (Local conventions / Known gotchas) as you touch them — never here. The
+  one whole-system list is the `/wp-system-conformance-scan` report under
+  `project-memory/overview/references/`. Exception: security-critical rules
+  (e.g. parameterized SQL) apply to ALL code, old and new. Old code brought under the rules on
+  purpose is the explicit request: each batch the user puts on a `/wp-system-conformance-plan`
+  roadmap may change it.
 
-**Conformance scan** (run ONCE when adopting this framework on an existing system) →
-procedure in `.claude/adoption-conformance-scan.md` (read on demand at adoption time).
+**Conformance scan** (when adopting this framework on an existing system) → type
+`/wp-system-conformance-scan`: it lists every deviation with `file:line` and sets **Current mode**.
 
 **Current mode:** greenfield
 

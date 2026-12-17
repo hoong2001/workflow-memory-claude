@@ -39,9 +39,9 @@ run: until Step 2 is done nobody knows what they write to. The compile in Step 3
 - An `inventory-*.md` whose **For a person to fill** table holds an answer not yet `folded in`, or the
   user brings answers in chat → go to Step 7.
 - An `inventory-*.md` with a `not yet` row in its Sweep table → resume at that row.
-- `project-memory/stack-architecture.md` §0 says `greenfield` → a taken-over system is not: run
-  `.claude/adoption-conformance-scan.md` first. Stack deviations belong to that scan's report; the
-  inventory carries none.
+- `project-memory/stack-architecture.md` §0 says `greenfield` → a taken-over system is not: carry on,
+  and name `/wp-system-conformance-scan` in the handoff's Next. Stack deviations belong to that
+  scan's report; the inventory carries none.
 - Module documents already cover part of the system → finish Steps 1–4 without them, then compare: what
   they know and the sweep missed becomes a row citing the document; where the two disagree, the code
   wins and the stale document is named in the handoff.

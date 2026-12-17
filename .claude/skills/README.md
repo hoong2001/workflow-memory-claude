@@ -16,7 +16,7 @@
 
 ## Trigger convention
 
-- **User-invoked** (`disable-model-invocation: true`) — only you can run these: type `/wp-<name>`. The agent never fires them; where a rule names one, it tells you to run it, and the wrap-up reminders name the full command to type (`/wp-module-save-implementation`, `/wp-retro`, `/wp-task-record`). `code-review`, `module-save-implementation`, `task-record`, `retro`, `system-spec-discuss`, `system-reverse-spec`, `system-overview-spec-generator`, `update-from-master`, `secret-scan`, `connstr-check`, `nlog-check`, `packageref-to-packages-config`.
+- **User-invoked** (`disable-model-invocation: true`) — only you can run these: type `/wp-<name>`. The agent never fires them; where a rule names one, it tells you to run it, and the wrap-up reminders name the full command to type (`/wp-module-save-implementation`, `/wp-retro`, `/wp-task-record`). `code-review`, `module-save-implementation`, `task-record`, `retro`, `system-spec-discuss`, `system-reverse-spec`, `system-conformance-scan`, `system-conformance-plan`, `system-overview-spec-generator`, `update-from-master`, `secret-scan`, `connstr-check`, `nlog-check`, `packageref-to-packages-config`.
 - **User-triggered** (model-invocable, never auto-run) — you type `/skill-name`, or ask in words and the agent fires it. Everything in the build chain and `wp-interview`.
 - **Auto-triggered** — the agent reaches for these on its own when the work matches. The coding-standard skills (`repository-unitofwork-pattern`, `database-design`, `csharp-gof-design-patterns`, `aspnet-mvc-frontend-standards`) the steering-file writing standard (`writing-for-agents`), `wp-tfvc` in a TFVC workspace, and `wp-git` — which only proposes; every tier 2 and tier 3 operation waits for your answer.
 
@@ -56,6 +56,9 @@ requirement ──────────────┤                       
 **A running system taken over with only its source code** has its own upstream:
 `system-reverse-spec` (evidence inventory, run-safety check, spec) → `system-overview-spec-generator` (takeover mode) → `code-trace-flow` on the module to change first.
 
+**An existing system to bring under the template's rules** has one more:
+`system-conformance-scan` (deviation report, Current mode) → `system-conformance-plan` (ordered refactor batches, each with a before/after safety net) → each batch through the main flow, `code-trace-flow` first when its module has no docs.
+
 **Only an idea or a problem, no requirement yet** — `interview` runs first and ends in a confirmed goal,
 routed to one of the entry points above or to a one-off task.
 
@@ -80,6 +83,7 @@ routed to one of the entry points above or to a one-off task.
 - **One-off check, report or data patch, nothing ships into the system** → type `/wp-task-record` at the start: it clarifies, does the work and records it (no module layer, no Step 3).
 - **Brand-new system, or a new area spanning several modules of a live one** → type `/wp-system-spec-discuss` (if needed) → `/wp-system-overview-spec-generator`, then per-module main flow.
 - **Took over a running system, only the source code, nobody to ask** → type `/wp-system-reverse-spec` before the first local run.
+- **Existing code should follow the template's rules — refactor it without changing what it does** → type `/wp-system-conformance-scan`, then `/wp-system-conformance-plan`.
 - **The session-start notice says the master template is newer** → type `/wp-update-from-master` (syncs by `SYNC-MANIFEST.md`, never a bulk copy).
 - **Worried a password or API key made it into the docs** → type `/wp-secret-scan`.
 - **Config files edited outside Claude, or connection strings all over the place** → type `/wp-connstr-check`.

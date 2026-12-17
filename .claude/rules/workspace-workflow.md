@@ -11,6 +11,7 @@ It can arrive in any form — read it, confirm, then route:
 - **An idea or a problem, not yet a requirement** → `/wp-interview`; it ends in a confirmed goal routed to one of the entries below.
 - **Whole-system spec** (format: `.claude/skills/_system-spec-template.md`) → `project-memory/overview/references/`, then the bootstrap (below). None exists and the system needs one → tell the user to run `/wp-system-spec-discuss` first.
 - **A running system taken over with only its source code** — no overview, no docs → tell the user to run `/wp-system-reverse-spec`, before the app is first started; it writes the spec, then the bootstrap (below).
+- **An existing system to bring under the rules** → tell the user to run `/wp-system-conformance-scan`, then `/wp-system-conformance-plan`; each roadmap batch then enters as a module-level requirement.
 - **Module-level requirement** — a feature doc, or a goal stated directly, clear or fuzzy → any doc into the module's `references/`, then `/wp-module-plan-discuss` (lands in `plans/`; module work never needs a spec).
 - **Supporting material** → system-wide: `project-memory/overview/references/`; several modules, none owns it: `project-memory/docs/`; one module: its `references/`. Any `.sql` → that module's `schema/`.
 

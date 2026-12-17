@@ -12,7 +12,7 @@ Sync pulls the master by **git clone** — no machine-specific folder path to ma
 |---|---|
 | Repo | `https://github.com/hoong2001/workflow-memory-claude.git` (public — anonymous clone) |
 | Branch | `main` |
-| Version | `23.2.0` |
+| Version | `23.3.0` |
 
 Override by editing this block, or by giving the skill a different URL/branch when it asks.
 A **local master path** is the fallback only — for working offline or testing an unpushed
@@ -36,7 +36,7 @@ master; git is the default source.
 | `.claude/agents/` | Subagents the workflow skills spawn, such as `wp-code-reviewer` for `/wp-code-review` (whole folder) |
 | `.claude/hooks/` | Hook scripts, wired in by the `.claude/settings.json` merge below (whole folder) |
 | `.claude/scripts/` | Scripts the workflow runs, such as the build step (whole folder) |
-| `.claude/adoption-conformance-scan.md` | Conformance-scan procedure, read once when a project adopts the template |
+| `.claude/adoption-conformance-scan.md` | Pointer to `/wp-system-conformance-scan`, kept for links in older project copies |
 | `project-memory/modules/example-module/` | Module scaffold template |
 | `project-memory/overview/references/_README.md` | System-references folder conventions (the folder's own files are never synced) |
 | `project-memory/tasks/_README.md` | One-off task folder conventions (the folder's own records are never synced) |
