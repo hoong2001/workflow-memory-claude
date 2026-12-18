@@ -167,6 +167,11 @@ Fill a copy of `.claude/skills/_system-spec-template.md`, with these differences
 
 - Each statement ends with its mark and rows: `(observed — E4, D2)`, `(inferred — S1, S7)`. File paths stay in
   the inventory.
+- **9.1 Context** — a Mermaid `flowchart` (**Diagrams** in `.claude/rules/workspace-doc-writing-style.md`):
+  the system as one box, every Actor of Step 4 and every Outside world row around it, each edge
+  labelled with what crosses it and which way. Below it, one line of marks and rows:
+  `(observed — X1, X2, A1)`; an edge no row confirms is labelled `unverified`. Done when each Actor
+  and each Outside world row is a node.
 - **Scope** — in scope is what the code does today; out of scope is `unknown` unless a person says.
 - **Acceptance Checks** — what the current code does with a given input: the baseline a later change
   is compared with. One that has an outward effect says so.
@@ -187,7 +192,8 @@ a few rows are enough, and the top three are quoted in the reply. Next = type
 For every answered row not yet `folded in`:
 
 - **It settles the statement** → rewrite it in the spec, marked `(confirmed — <who>, <date>)`, along
-  with every other statement that rested on the old reading. A blank or "I don't know" keeps its mark.
+  with every other statement that rested on the old reading; an answer that changes an actor or an
+  outside system redraws the 9.1 diagram. A blank or "I don't know" keeps its mark.
 - **It contradicts the code** → keep both: the code says what the system does, the person says what
   it should do. Record the difference in the spec's Implementation Decisions as a possible defect.
 - **It opens a new lead** (a program, a job, a system the sweep missed) → sweep that source again, then
