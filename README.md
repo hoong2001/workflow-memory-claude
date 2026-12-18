@@ -19,7 +19,7 @@ you work; everything else is reusable as-is.
 
 ## Workflow at a glance
 
-![workflow-memory-claude workflow, template 18.0.0](assets/workflow-diagram.png)
+![workflow-memory-claude workflow, template 23.3.0](assets/workflow-diagram.png)
 
 The three steps of `.claude/rules/workspace-workflow.md` as one picture: how a requirement comes in,
 the build loop, the wrap-up. The PNG shows template 18.0.0 and lives in this repo only — it is not
