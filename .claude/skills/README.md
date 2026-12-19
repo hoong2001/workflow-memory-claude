@@ -13,6 +13,7 @@
 > (plus a decision flow where a rule branches), ≤3 lines of prose after it — per **Diagrams** in `.claude/rules/workspace-doc-writing-style.md`.
 > The optional archify HTML (`.claude/skills/_optional-diagram.md`) is a separate, asked-once extra.
 > A skill that reads the live database (`code-trace-flow`, `wp-database-design`) does it under `.claude/skills/_database-access.md`.
+> How big one capability is, what counts as a module, and whether new work joins one or starts one, lives in `.claude/skills/_module-boundaries.md`; `system-overview-spec-generator`, `system-reverse-spec`, `module-plan-discuss`, `module-technical-design`, `module-code-trace-flow` and the workflow's Step 1 point at it.
 
 ## Trigger convention
 
@@ -21,6 +22,9 @@
 - **Auto-triggered** — the agent reaches for these on its own when the work matches. The coding-standard skills (`repository-unitofwork-pattern`, `database-design`, `csharp-gof-design-patterns`, `aspnet-mvc-frontend-standards`) the steering-file writing standard (`writing-for-agents`), `wp-tfvc` in a TFVC workspace, and `wp-git` — which only proposes; every tier 2 and tier 3 operation waits for your answer.
 
 ## The main flow (module work)
+
+`module` in `wp-module-*` says where the memory lives (`project-memory/modules/<name>/`). The work
+itself is one change: a feature, a fix or a new module.
 
 ```
                           ┌─ (legacy code, no docs) ──► code-trace-flow ─┐

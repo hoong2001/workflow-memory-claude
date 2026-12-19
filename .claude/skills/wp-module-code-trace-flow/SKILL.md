@@ -1,6 +1,6 @@
 ---
 name: wp-module-code-trace-flow
-description: Trace a feature's call chain through the codebase by reading real source, then refresh the module's <name>-flow.md handover map (flow, called files/methods) and deliver a concrete "where to cut" recommendation to the change's plan. Use when the user wants to modify an existing feature but does not know where in the code to start — "add a display field", "where do I touch for...", "trace this feature" — or hands over a page, a form or a program's Main to trace. Do NOT trigger for greenfield work with no code to trace, or trivial edits whose location is already known.
+description: Trace a feature's call chain through the codebase by reading real source, then refresh the module's flow doc (<name>-flow.md, or the feature's own flow) with its handover map (flow, called files/methods) and deliver a concrete "where to cut" recommendation to the change's plan. Use when the user wants to modify an existing feature but does not know where in the code to start — "add a display field", "where do I touch for...", "trace this feature" — or hands over a page, a form or a program's Main to trace. Do NOT trigger for greenfield work with no code to trace, or trivial edits whose location is already known.
 ---
 
 # Module Code Trace Flow — Feature-to-Flow Mapping
@@ -157,7 +157,10 @@ Combine both directions into a single input → process → output chain, draw t
 
 ## Output Templates (two deliverables)
 
-**Deliverable 1 — the module flow doc**, `project-memory/modules/<name>/<name>-flow.md`. No flow doc
+**Deliverable 1 — the module flow doc**, `project-memory/modules/<name>/<name>-flow.md`; a feature
+other than the module's first goes to its own `<name>-<feature>-flow.md` (**Where a feature lives**
+in `.claude/skills/_module-boundaries.md`): it keeps Diagram, Data flow, Called files & methods and
+Notes, and its Data model, States and fan-in rows merge into `<name>-flow.md`. No flow doc
 yet → copy `project-memory/modules/example-module/example-module-flow.md` (the one source of its
 shape), rename its H1 to the module, keep its header block and every heading, then fill it. Fill rules:
 
@@ -198,9 +201,9 @@ Plan already exists → write the rows into its table (merge with what is there;
 
 ## Save Workflow
 
-1. **Module identified** (the normal case): persist Deliverable 1 to `project-memory/modules/<name>/<name>-flow.md` — create it, or refresh the existing file in place (merge: update what changed, keep still-valid content). A refreshed doc keeps its own shape: patch a `## Flow`, Diagram, Data flow, Data model or States section it already has, and add none it lacks unless the user asks. No path dialog; confirm the target module with the user only if it is ambiguous.
+1. **Module identified** (the normal case): persist Deliverable 1 to `project-memory/modules/<name>/<name>-flow.md` — create it, or refresh the existing file in place (merge: update what changed, keep still-valid content). A refreshed doc keeps its own shape: patch a `## Flow`, Diagram, Data flow, Data model or States section it already has, and add none it lacks unless the user asks. No path dialog; confirm the target module with the user only if it is ambiguous. After the save, `<name>-flow.md` past 300 lines → offer, through the **Question pattern**, to move a feature out into its own feature flow.
 2. **Where-to-cut**: route Deliverable 2 to the change's plan as above.
-3. **Fallback** (traced code belongs to no module, or the codebase has not adopted this framework): ask the user for a save path — never pick one silently.
+3. **Fallback** (traced code belongs to no module — test: `.claude/skills/_module-boundaries.md` — or the codebase has not adopted this framework): ask the user for a save path — never pick one silently.
 4. **Offer a diagram** — `.claude/skills/_optional-diagram.md`.
    Options: "No HTML diagram" (recommended) · "Sequence of the main path" (source: the flow doc's Mermaid block) ·
    "Architecture of the shared-symbol fan-in" (source: the fan-in table). Link line goes under the flow doc's

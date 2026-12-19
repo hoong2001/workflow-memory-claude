@@ -60,7 +60,7 @@ records read)`, or the conflict and how it was settled.
 
 ## Flow check — before every test handoff
 
-`<name>-flow.md` maps how the module works now, so it is stale the moment the call chain changes.
+`<name>-flow.md` and the feature flows map how the module works now, so they are stale the moment the call chain changes.
 Compare each file this chunk changed with the flow.md `Called files & methods` table: a file or
 method this chunk added, removed, renamed or moved to another caller → flow.md is stale. Put the
 refresh in the handoff's **👉 You now**: type `/wp-module-code-trace-flow` before the test. A body

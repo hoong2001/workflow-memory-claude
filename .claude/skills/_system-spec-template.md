@@ -38,7 +38,7 @@
 ## 4. Capabilities (required)
 <!-- Numbered; one verifiable statement each. Where naming the actor and benefit adds clarity, write a
      user story: "As an <actor>, I want <feature>, so that <benefit>". §7 and each module's MODULE.md
-     refer to capabilities by these numbers. -->
+     refer to capabilities by these numbers. How big one capability is: `.claude/skills/_module-boundaries.md`. -->
 1. (TBD)
 
 ## 5. Data
@@ -73,7 +73,7 @@
 
 ### 9.2 Modules and data ownership
 <!-- Per module: the §4 capabilities it owns · the §5 data it owns, one owner per entity · the
-     modules it depends on. Reverse-engineered from code: every module that writes the entity. -->
+     modules it depends on. What counts as a module: `.claude/skills/_module-boundaries.md`. -->
 - (TBD)
 
 ### 9.3 Entry points and jobs

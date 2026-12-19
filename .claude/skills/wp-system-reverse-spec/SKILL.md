@@ -130,15 +130,16 @@ compared. Give the check: file version and modified date of the deployed DLLs ag
 Work from the evidence upward:
 
 1. **Capabilities** — group entry points that serve the same business result: shared entities
-   written, shared menu branch, shared status flow. Name each in the users' words from the screens.
+   written, shared menu branch, shared status flow. Name each in the users' words from the screens, sized by `.claude/skills/_module-boundaries.md`.
    Every entry point lands in one capability, in `technical` (login, error page, health check), or in
    `unplaced`.
 2. **Actors** — from the roles and menu filters; a system calling an endpoint is an actor too.
 3. **Purpose** — one sentence the capabilities support: *"a ___, for ___, solving ___"*. Two readings
    fit → write both, with the rows behind each.
-4. **Modules and data** — propose modules from the capabilities. Record every module, trigger
-   and job that writes an entity, as it is now; several writers on one entity is a finding for the spec's 9.2, not
-   something to tidy away.
+4. **Modules and data** — propose modules under `.claude/skills/_module-boundaries.md`: capabilities
+   that write one entity share one module. Record every entry point, trigger and job that writes an
+   entity, as it is now; several writers on one entity is a finding for the spec's 9.2, not
+   something to tidy away. Each merge is named in the proposal.
 
 Done when every entry point is placed and every capability cites at least one entry point and one
 entity, file or outside system.

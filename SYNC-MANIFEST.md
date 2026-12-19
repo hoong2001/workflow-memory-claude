@@ -12,7 +12,7 @@ Sync pulls the master by **git clone** — no machine-specific folder path to ma
 |---|---|
 | Repo | `https://github.com/hoong2001/workflow-memory-claude.git` (public — anonymous clone) |
 | Branch | `main` |
-| Version | `23.3.1` |
+| Version | `23.4.0` |
 
 Override by editing this block, or by giving the skill a different URL/branch when it asks.
 A **local master path** is the fallback only — for working offline or testing an unpushed
@@ -54,7 +54,7 @@ Root `README.md`, `LICENSE` — they describe/govern the master repo itself.
 
 | Path | What it is |
 |---|---|
-| `project-memory/modules/<any real module>/` | MODULE.md, schema/, plans/, impl/, references/, `<name>-flow.md` — the project's accumulated memory |
+| `project-memory/modules/<any real module>/` | MODULE.md, schema/, plans/, impl/, references/, `<name>-flow.md` and feature flows — the project's accumulated memory |
 | `project-memory/overview/system-overview-spec.md` | That system's functional spec |
 | `project-memory/overview/references/<any file but _README.md>` | That system's reference materials |
 | `project-memory/docs/<any file but _README.md>` | Shared files several modules lean on but none owns |

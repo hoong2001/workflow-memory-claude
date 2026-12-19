@@ -18,8 +18,8 @@ It can arrive in any form — read it, confirm, then route:
 After the work, durable truth settles into `MODULE.md` / `<name>-flow.md`.
 
 **Step 1 is done when** the what + why (purpose is mandatory) is stated and the target module(s)
-and their branch (A–D) are named — skip the naming when the user already did. Coding starts
-after that; then route to Step 2.
+and their branch (A–D) are named — skip the naming when the user already did. An existing module
+or a new one → `.claude/skills/_module-boundaries.md`. Coding starts after that; then route to Step 2.
 
 ### Not every requirement is module work
 Before picking a module, ask: **does the system keep anything after this is done?**
@@ -37,7 +37,7 @@ Branch first, then act, saving as you go:
 
 | Branch | Module state | First action |
 |---|---|---|
-| **A Existing module** | already has flow / plans / impl | read BOTH `MODULE.md` (rules first) and `<name>-flow.md` (then the map), grep each `file:method` of its `Called files & methods` table in the code — a missing one means the map is stale: run `/wp-module-code-trace-flow` first — then check for unfinished work (below) before starting anything new |
+| **A Existing module** | already has flow / plans / impl | read BOTH `MODULE.md` (rules first) and `<name>-flow.md` (then the map; plus `<name>-<feature>-flow.md` of the feature at hand), grep each `file:method` of its `Called files & methods` table in the code — a missing one means the map is stale: run `/wp-module-code-trace-flow` first — then check for unfinished work (below) before starting anything new |
 | **B Legacy code** | code exists, no docs | take the entry point from `project-memory/overview/references/inventory-*.md` when one exists, else ask me for it → `/wp-module-code-trace-flow` to extract the flow. The whole system has no docs → Step 1, taken-over system |
 | **C Brand-new module** | folder doesn't exist yet | scaffold `project-memory/modules/<name>/` (copy the example-module template per its `MODULE.md` header note) → `/wp-module-plan-discuss` for requirements + plan (lands in `plans/`). *(For a brand-new system, this branch is run once per module derived in Step 1 bootstrap.)* |
 | **D One-off task** | no module involved — the system keeps nothing afterwards | remind the user to type `/wp-task-record` — at the start it clarifies the task, does it and records it; for work already done, when it finishes or stops on a blocker → one isolated folder `project-memory/tasks/<date>-<slug>/` holding `TASK.md` + its `.sql`, output and material. Skip Step 3 entirely; that folder IS the record. |

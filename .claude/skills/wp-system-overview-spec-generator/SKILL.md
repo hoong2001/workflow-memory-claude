@@ -91,7 +91,8 @@ Present together:
 - **(b) Module Decomposition Proposal** — each proposed module as `name → capabilities it owns →
   key dependencies`, and **mark each one NEW or EXISTING** (whether `project-memory/modules/<name>/`
   already exists).
-  Module boundaries are an architecture decision; the user may adjust them here.
+  Group under `.claude/skills/_module-boundaries.md` (one owner per entity), and name each merge
+  of capabilities. Module boundaries are an architecture decision; the user may adjust them here.
 
 ### Step 7 — One-shot build (only after sign-off)
 

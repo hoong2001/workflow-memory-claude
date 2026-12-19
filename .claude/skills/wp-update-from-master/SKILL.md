@@ -147,7 +147,7 @@ whatever was renamed or removed. Scan and align them — this step is NOT option
 
    It takes every obsolete name from all tables of the manifest's 🗑️ section and greps the
    target's LIVING docs: root `CLAUDE.md`, `project-memory/overview/system-overview-spec.md`, and
-   each real module's `MODULE.md` and `<name>-flow.md`. Historical archives — `plans/`, `impl/`,
+   each real module's `MODULE.md` and every `*-flow.md`. Historical archives — `plans/`, `impl/`,
    `references/` — are left out: stale names there are correct history.
 2. Each hit is a lead, not a defect: a line can name the concept on purpose ("no separate
    `specs/` folder"). For a stale name, propose the fix (old → new, from the manifest mapping)

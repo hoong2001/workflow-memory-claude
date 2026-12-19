@@ -171,7 +171,10 @@ function livingDocs() {
   if (fs.existsSync(modules)) {
     for (const m of fs.readdirSync(modules, { withFileTypes: true })) {
       if (!m.isDirectory() || m.name === "example-module") continue;
-      docs.push(`project-memory/modules/${m.name}/MODULE.md`, `project-memory/modules/${m.name}/${m.name}-flow.md`);
+      docs.push(`project-memory/modules/${m.name}/MODULE.md`);
+      for (const f of fs.readdirSync(path.join(modules, m.name))) {
+        if (f.endsWith("-flow.md")) docs.push(`project-memory/modules/${m.name}/${f}`);
+      }
     }
   }
   return docs.filter((d) => fs.existsSync(path.join(targetRoot, d)));

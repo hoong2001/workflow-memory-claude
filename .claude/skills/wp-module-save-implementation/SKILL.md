@@ -1,6 +1,6 @@
 ---
 name: wp-module-save-implementation
-description: Close a module task: impl record, plan → Done, flow-map sync.
+description: Close one change in its module: impl record, plan → Done, flow-map sync.
 disable-model-invocation: true
 ---
 
@@ -81,7 +81,7 @@ Run in this order; the header is written last.
 
 ## Step 3 · Sync `<name>-flow.md` (lightweight, incremental)
 
-Open `project-memory/modules/<name>/<name>-flow.md`. Remember what it is: a **handover map of how the module works NOW** — its main flow path and the files/methods it calls. It is **NOT a changelog** (history lives in `impl/`). So you patch the *current-state* description; you never append "on <date> I changed X".
+Open `project-memory/modules/<name>/<name>-flow.md` — or, when the change lives in one feature, that feature's `<name>-<feature>-flow.md`. Remember what it is: a **handover map of how the module works NOW** — its main flow path and the files/methods it calls. It is **NOT a changelog** (history lives in `impl/`). So you patch the *current-state* description; you never append "on <date> I changed X".
 
 Decide the scope of this task's change:
 

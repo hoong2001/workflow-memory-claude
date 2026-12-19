@@ -1,11 +1,12 @@
 ---
 name: wp-module-plan-discuss
-description: Talk a module-level requirement into a work-ready plan in the module's plans/ — the only on-ramp for module work docs; the user states the goal first. Use when module work, clear or fuzzy, needs a plan before coding. A whole-system spec → /wp-system-spec-discuss; a plan that exists and needs the technical cut or tasks → /wp-module-technical-design.
+description: Talk one change — a feature, a fix or a new module — into a work-ready plan in its module's plans/ — the only on-ramp for module work docs; the user states the goal first. Use when such a change, clear or fuzzy, needs a plan before coding. A whole-system spec → /wp-system-spec-discuss; a plan that exists and needs the technical cut or tasks → /wp-module-technical-design.
+argument-hint: "[a feature, a fix or a new module]"
 ---
 
 <what-to-do>
 
-Converge a stated module-level requirement into a work-ready plan in the module's `plans/` folder. The flow is always: **goal stated → infer & reason → ask (Question pattern) → interview only the gaps → confirm → write the plan.** Depth is never chosen up front — it emerges from how many gaps and conflicts the detection pass finds.
+Converge one stated change — a feature, a fix or a new module — into a work-ready plan in its module's `plans/` folder. The flow is always: **goal stated → infer & reason → ask (Question pattern) → interview only the gaps → confirm → write the plan.** Depth is never chosen up front — it emerges from how many gaps and conflicts the detection pass finds.
 
 **Purpose gate** — `.claude/skills/_shared-conventions.md`; the goal it yields is this skill's starting point. An interview record: follow **Interview record as input** there.
 
@@ -22,11 +23,11 @@ Converge a stated module-level requirement into a work-ready plan in the module'
 ## Step 0 — Preconditions
 
 - **Hard rules loaded** — `project-memory/stack-architecture.md` is non-negotiable; every inference and option must already respect it.
-- **Target module identified** — if ambiguous, resolve it first (Module Map in root `CLAUDE.md`).
+- **Target module judged** — read the Module Map in root `CLAUDE.md`, then decide by **A new requirement** in `.claude/skills/_module-boundaries.md`: join an existing module, or start a new one (workflow Branch C scaffolds it first). State the call and its one-line reason in the first reply — "joins `<name>`: it writes `<entity>`" or "new module `<name>`: it brings `<entity>`, no module owns it". The user's word overrides; ask only when step 4 of that section applies (none fits, or two fit).
 
 ## Step 1 — Evidence before questions
 
-Read the target module's memory BEFORE asking anything: `MODULE.md` (local conventions + known gotchas), `<name>-flow.md`, the recorded decisions on each file of the suspected cut (**Recorded decisions** in `.claude/skills/_shared-conventions.md`), `schema/` and `references/` if relevant, and the real code around the suspected cut point. Most "questions" die here — the docs or the code already answer them. Write what the recorded-decisions read found into the plan's `Recorded decisions` row.
+Read the target module's memory BEFORE asking anything: `MODULE.md` (local conventions + known gotchas), `<name>-flow.md` (and the feature flow of the feature at hand), the recorded decisions on each file of the suspected cut (**Recorded decisions** in `.claude/skills/_shared-conventions.md`), `schema/` and `references/` if relevant, and the real code around the suspected cut point. Most "questions" die here — the docs or the code already answer them. Write what the recorded-decisions read found into the plan's `Recorded decisions` row.
 
 If the code is unfamiliar and no flow doc exists, route through `/wp-module-code-trace-flow` first to extract the flow, then come back.
 
