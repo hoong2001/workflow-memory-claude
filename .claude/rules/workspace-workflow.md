@@ -78,10 +78,6 @@ below, in the main session.
 For Branches A–C, once the task completes, work through `.claude/rules/workspace-update-memory.md`.
 
 ## Every stop ends with a handoff
-Every finished task, skill run, or coding chunk, and every blocked stop, ends with the handoff tree — the only place that says what was done. It sits in a `text` fence: each slot a branch, each item a leaf (a Done leaf: path, size, what changed).
-- **Closed** — nothing waiting on the user, no live plan the work belongs to, no `🔴` row, no required workflow step pending, nothing still running → **✅ Done** · **🏁 Closed**, then stop. A finished task ends closed, never with an invented follow-up.
-- **Open** → **✅ Done** · **⏳ In progress** (only while work runs) · **⚠️ Attention** (only what needs a human) · **👉 You now** · **🔜 Next**.
-- **You now**: a choice between options → `AskUserQuestion` in the same turn — recommended option first, then up to 3 real alternatives (**Question pattern**); a manual action (run a `.sql`, test, supply a file) → a plain line.
-- **A live plan** → overwrite its `> **Resume:**` line with You now · Next.
+Every finished task, skill run, or coding chunk, and every blocked stop, ends with the handoff tree — the only place that says what was done: **✅ Done** · **🏁 Closed** when nothing is pending, otherwise **✅ Done** · **⏳ In progress** · **⚠️ Attention** · **👉 You now** · **🔜 Next**. A finished task ends closed, never with an invented follow-up. A choice in You now → `AskUserQuestion` in the same turn.
 
-Shape, the closed test in full, and every rule: **Handoff** in `.claude/skills/_shared-conventions.md`.
+The closed test, the shape, and every rule: **Handoff** in `.claude/skills/_shared-conventions.md`.
