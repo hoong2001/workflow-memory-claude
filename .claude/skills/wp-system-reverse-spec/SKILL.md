@@ -82,6 +82,11 @@ behind every row.
   back to each part.
 - **Each API and file row says what the code does on failure and on a rerun**: the call times out, the
   file is missing or half-written, the same file is imported twice. An empty `catch` is a finding.
+- **A batch job** is work that a timer or scheduler starts with no user present: an in-code timer, a
+  Windows service worker, a console program an outside scheduler runs, or a SQL Agent job. Each gets one
+  **Batch jobs** row that cites the rows holding its evidence (E, P, L, D, B), so every fact stays in one
+  section; its files in and out are a column, `none` when it has none. A console program that nothing in
+  the source starts is listed too, **Started by** `unknown`.
 - **The database holds what the source cannot show.** Under `.claude/skills/_database-access.md`, read
   the definition of every table or procedure the source names but does not define, and list the
   triggers and SQL Agent jobs, which the source never names. Not readable → `unknown`, with a
@@ -93,7 +98,8 @@ behind every row.
 - **A hard-coded credential** is recorded by `file:line` alone, as a fixed value to rotate.
 
 Done when every source in the table reads `swept`, `none found` or `blocked — <why>` in
-the Sweep table.
+the Sweep table, and every timer, service worker and console program is a **Batch jobs** row or sits on
+its **Not batch jobs** line with a reason.
 
 ## Step 2 · Run safety — what starting it would touch
 
@@ -162,6 +168,10 @@ daily, the server administrator, the production server itself.
 One question is always in the table, since no source can show it: **which other systems read or write
 this database directly?** The logins and permissions on the live database settle it.
 
+Each batch job whose **Started by** is `unknown` adds one more: who starts it, at what time and on which
+server, or is it run by hand? The server administrator, or the job list of its scheduler, settles it; a
+program run by hand moves to the **Not batch jobs** line.
+
 ## Step 6 · Write the spec and hand off
 
 Fill a copy of `.claude/skills/_system-spec-template.md`, with these differences:
@@ -173,6 +183,7 @@ Fill a copy of `.claude/skills/_system-spec-template.md`, with these differences
   labelled with what crosses it and which way. Below it, one line of marks and rows:
   `(observed — X1, X2, A1)`; an edge no row confirms is labelled `unverified`. Done when each Actor
   and each Outside world row is a node.
+- **9.3 Entry points and jobs** — one line per batch job, citing its row: `(observed — J1, E15)`.
 - **Scope** — in scope is what the code does today; out of scope is `unknown` unless a person says.
 - **Acceptance Checks** — what the current code does with a given input: the baseline a later change
   is compared with. One that has an outward effect says so.
@@ -282,6 +293,13 @@ Write in the Answer column, in any language; "I don't know" is a useful answer.
 | # | File (name or pattern) | Read · produced · moved · deleted | Format and layout | Path comes from | Used by | On failure · on rerun | Evidence |
 |---|---|---|---|---|---|---|---|
 | L1 | | | | | | | |
+
+## Batch jobs
+| # | Job | Program | Started by (timer key and interval · outside scheduler · unknown) | What it processes | Files in → out | Data written | On failure · on rerun | Evidence |
+|---|---|---|---|---|---|---|---|---|
+| J1 | | | | | | | | |
+
+Not batch jobs: <timer, service worker or console program — why>
 
 ## Configuration
 | # | File → key | Needed for | Points at (this machine · another · missing) | Evidence |
