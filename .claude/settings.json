@@ -120,6 +120,20 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/handoff-tree-check.mjs"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }

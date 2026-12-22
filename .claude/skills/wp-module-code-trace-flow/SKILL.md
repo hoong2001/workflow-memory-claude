@@ -181,6 +181,8 @@ shape), rename its H1 to the module, keep its header block and every heading, th
   when the chain touches none.
 - **Called files & methods** — one row per `file:method` on the chain, the trigger's files of
   Step 2 included, `#` = its order on the main path (blank for a file off the path).
+- **Cite code as `file:method`, without line numbers**, in every section of a flow doc: one inserted
+  line makes every number below it stale.
 - **Shared symbols & their callers (fan-in)** — one row per Step 3.5 symbol: every caller as
   `file:method`, and its entry points.
 - **Notes** — the `Traced by:` line (Step 1.5), cross-cutting concerns (noted, not expanded) and `unverified` links, each with its reason.
