@@ -48,6 +48,7 @@
 | NLog | 6.1.1 | Exception logging | |
 | NLog.Targets.Mail | 6.1.1 | Email notification via NLog | Required for NLog email alerts |
 | Newtonsoft.Json | 12.0.3 | JSON serialization / deserialization | |
+| MSTest (TestFramework + TestAdapter) | 1.3.2 | Unit tests | `[Name].UnitTest` only |
 | NDbfReader / NDbfReaderEx | 2.4.0 / 1.4.1.1 | DBF file reading | |
 
 ### 1.2 Frontend
@@ -97,6 +98,9 @@ The solution follows a classic layered architecture. Each project maps to exactl
 > (connection strings, NLog) kept in step with the Web's. Add `[Name].Api` only when the system has
 > such callers.
 
+> **WCF in `[Name].Api`.** A new endpoint uses Web API 2.2. WCF is allowed only to keep an existing
+> SOAP contract whose callers cannot change; its service class routes to a Service like a controller.
+
 ### 2.2 Dependency Direction
 
 Dependencies flow strictly downward. No layer may reference a layer above it.
@@ -109,6 +113,8 @@ ServBackend  ──►  Services  ──►  UnitOfWork  ──►  SQL Server
 
 > Web, Api and ServBackend are independent entry points. None references another; what two of
 > them share lives in Services.
+>
+> `[Name].UnitTest` may reference every project; no project references it.
 
 ### 2.3 Base Classes
 
@@ -157,7 +163,9 @@ Dapper query results are wrapped in Result classes. There are no separate DTO or
 │   ├── Models/                    ← ViewModels (Web-only, not shared)
 │   ├── Scripts/                   ← JavaScript files
 │   ├── Content/                   ← CSS, images
-│   └── App_Start/                 ← Route, bundle config
+│   ├── Filters/                   ← MVC filters: AuthorizeMenuAttribute, layout data (§4.1)
+│   ├── ApiFilters/                ← Web API filters: AuthorizeMenuAttribute, antiforgery header
+│   └── App_Start/                 ← Route, bundle, global filter config
 │
 ├── [Name].Api                     ← Presentation Layer (Web API 2.2, no views) — optional (§2.1)
 │   ├── Controllers/               ← Web API 2.2 controllers for every other caller
@@ -184,9 +192,15 @@ Dapper query results are wrapped in Result classes. There are no separate DTO or
 │   │   └── [Entity]Result.cs
 │   └── UnitOfWork.cs              ← Implements IDisposable
 │
-└── [Name].ServBackend             ← Windows Service
-    └── Worker.cs                  ← Background job entry point
+├── [Name].ServBackend             ← Windows Service
+│   └── Worker.cs                  ← Background job entry point
+│
+└── [Name].UnitTest                ← MSTest unit tests
 ```
+
+**Settings per environment.** `Web.config` / `App.config` hold the values of the local machine;
+`*.Debug.config` changes them to TEST and `*.Release.config` to LIVE, by config transform. No other copy of a
+config file exists (`Web.Test.config`, `App.Live.config`).
 
 ### 3.1 Where to Put Logic — Decision Rule
 
@@ -237,6 +251,53 @@ Dapper query results are wrapped in Result classes. There are no separate DTO or
   stay in the Repository's SQL. `SET NOCOUNT ON` keeps the row count Dapper's `Execute` returns
   to the audited table's rows — without it, the trigger's rows are added in.
 - ✘ DTO or Entity layers — use Result objects only
+
+**Sign-in and page rights (MVC and Web API):** forms authentication, `[Authorize]` and one custom attribute. Never a
+base controller, never `Session`.
+
+| Question | Who answers it |
+|---|---|
+| Is the user signed in? | the framework's `AuthorizeAttribute`, registered globally in `FilterConfig` (MVC) and in `WebApiConfig` (Web API) |
+| Which actions open without signing in? | those marked `[AllowAnonymous]`: login, forgot password, sign out, the error pages |
+| May this user open this menu page? | `[AuthorizeMenu(...)]` on the action: a class of the project that inherits `AuthorizeAttribute`, one for MVC and one for Web API |
+| Who is the user? | `User.Identity.Name` |
+| What does the layout show? | one global action filter fills the title, the menu and the name; it decides nothing about rights |
+
+- ✔ Signing in calls `FormsAuthentication.SetAuthCookie`, signing out calls `FormsAuthentication.SignOut`. The cookie carries
+  the user ID only; role and name come from the database, so a changed role counts at once.
+- ✔ `<authentication mode="Forms">` names its cookie after the system (`<NAME>FORMSAUTH`) and sets `cookieless="UseCookies"`;
+  a site that runs on HTTPS also sets `requireSSL="true"`.
+- ✔ `[AuthorizeMenu]` overrides `AuthorizeCore` (Web API: `IsAuthorized`) to ask, and `HandleUnauthorizedRequest` to refuse. It
+  keeps nothing in a field, because one attribute object serves all requests, and it catches no exception: a database error
+  must reach the outermost catch, not look like "no access".
+- ✔ `Global.asax` sets `Response.SuppressFormsAuthenticationRedirect` for the API addresses. Without it a 401 becomes a
+  redirect, and the script receives the login page.
+- ✔ An antiforgery token belongs to the user who was signed in when the page was made. `Application_Error` answers an
+  `HttpAntiForgeryException` with the same form and a new token, logged as `Warn`.
+- ✔ Unit tests: `[Authorize]` is registered in both places; the list of open actions is exact; every other action carries
+  `[AuthorizeMenu]`.
+- ✘ A sign-in or rights check in a base controller: a new controller that forgets it is open to everybody. A base controller
+  may hold helper methods only.
+
+**Error handling:** an error is thrown up to the outermost layer, and only there caught and logged, once.
+
+| Entry point | The outermost catch |
+|---|---|
+| MVC page | `Global.asax.cs : Application_Error` |
+| Web API | an `IExceptionHandler` registered in `WebApiConfig` |
+| WCF | each service operation |
+| Windows Service | each timer handler, `OnStart`, `OnStop` |
+
+- ✔ The outermost catch logs with `_logger.Error`, the level that writes the event log and sends the mail. A row
+  in a database log comes on top and never replaces it. `Warn` is for what needs no mail.
+- ✔ `UnitOfWork` and `Services` throw and hold no NLog reference; a `catch` there rolls back or adds context,
+  then throws. One exception: a batch log writer that cannot save its `Failed` row logs that second error, then
+  throws the job's own.
+- ✔ A controller may catch one named exception when the work was half done and the user must be told; it logs
+  the error the same way.
+- ✔ The user or the caller sees an error number or a general message, never the exception's detail.
+- ✘ `HandleErrorAttribute` — it can swallow a page error before `Application_Error` sees it, so nothing is
+  logged or mailed.
 
 ### 4.2 Frontend (JavaScript & CSS)
 

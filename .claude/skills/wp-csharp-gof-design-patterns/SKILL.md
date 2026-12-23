@@ -247,7 +247,7 @@ private void RunDueJobs(DateTime now)
 | Singleton holding a connection, a UnitOfWork, or any mutable state | Breaks *stateless*, and IIS recycles the app pool; a shared connection also breaks UnitOfWork's lifetime. Allowed: a `static readonly` immutable lookup, or `Lazy<T>` over read-only config |
 | Generic Repository, Specification | Forbidden by `project-memory/stack-architecture.md` §4.1 |
 | Mediator (MediatR style) | A request/handler layer between Controller and Service — the Service already is the one place each request lands |
-| Decorator / Proxy around a Repository | The concerns it would add (logging, timing) belong in `BaseRepository` or the Service's NLog call — one place, not a wrapper per Repository |
+| Decorator / Proxy around a Repository | Timing belongs in `BaseRepository`, error logging in the outermost layer (`project-memory/stack-architecture.md` §4.1) — one place, not a wrapper per Repository |
 | Abstract Factory, Visitor, Prototype, Flyweight, Memento, Interpreter | No problem in a synchronous CRUD MVC system that these solve |
 | Observer between entry points (Web, Api, ServBackend) | Each runs in its own process and shares no memory; in-process events cannot connect them |
 

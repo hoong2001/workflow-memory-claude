@@ -43,6 +43,8 @@ writing it.
 | L | Layers | §2, §3 | `.sln` projects against the §3 tree; each `.csproj` `ProjectReference` against the §2.2 direction; Service, Repository and Result classes that skip their §2.3 base class; SQL, `SqlConnection` or business rules inside a controller |
 | D | Data access | §4.1, `wp-repository-unitofwork-pattern` | data access other than Dapper (`SqlCommand`, `SqlDataAdapter`, `DataSet`); `BeginTransaction` outside the UnitOfWork; dynamic SQL built other than by the `{UPPER_SNAKE}` template |
 | F | Forbidden | §4.1 | `async` / `await` in `.cs`; Entity Framework (package, `DbContext`); `CommandType.StoredProcedure` and `EXEC` in SQL text; a trigger in a `.sql` file or, under `.claude/skills/_database-access.md`, in the database catalog — the §4.1 audit trigger excepted; a generic repository (`Repository<T>`); DTO or Entity layers; `SELECT *` |
+| A | Sign-in and page rights | §4.1 **Sign-in and page rights** | `AuthorizeAttribute` missing from the global filters of MVC or Web API; every `[AllowAnonymous]`, against the open actions §4.1 names; an action with neither `[AllowAnonymous]` nor the menu attribute; a sign-in or rights check in a base controller or on `Session`; `Response.Redirect` as the refusal inside a filter; a `catch` inside an authorization attribute |
+| E | Error handling | §4.1 **Error handling** | an entry point without its outermost catch; `HandleErrorAttribute`; an NLog reference or a logging `catch` in Services or UnitOfWork; an empty `catch`; an exception's detail shown to the user or the caller |
 | X | Another database | §4.1, `wp-database-design` **Another database** | a three- or four-part name (`OtherDb.dbo.Table`, `Server.OtherDb.dbo.Table`) in Repository SQL — each becomes a `vw_` view (read) or a `syn_` synonym (write) |
 | Q | SQL safety | §4.1 | `node .claude/hooks/sql-concat-check.mjs --scan <root>` and `node .claude/hooks/sql-comment-check.mjs --scan <root>`; each hit is a row |
 | K | Credentials | `.claude/rules/workspace-no-secrets.md` | a password, key or token in source or config, recorded by `file:line` alone as a value to rotate |
@@ -74,7 +76,7 @@ the plan's safety nets assume the solution builds, so a red build is the first A
 ## Step 3 · Set the Current mode
 
 `project-memory/stack-architecture.md` §0 **Current mode** follows the rows of categories V, L, D,
-F, X, Q, K and C: none → `brownfield-conformant`; any → `brownfield`. Rows of N, Y and W stay in the
+F, A, E, X, Q, K and C: none → `brownfield-conformant`; any → `brownfield`. Rows of N, Y and W stay in the
 report and the plan, and leave the mode as it is: sampled style hits are found in almost any system. Show the line and the counts, and write it on the
 user's go. A deviation the user rules a mistake in the architecture doc itself (a wrong version) →
 amend the doc on their go and mark the row `doc amended`.
