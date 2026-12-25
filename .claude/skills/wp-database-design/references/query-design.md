@@ -46,7 +46,7 @@ leaves the reasoning about that result set to a language you can debug and unit-
 | Paging (`OFFSET`/`FETCH`) | SQL | Fewer rows returned |
 | `DISTINCT` on a real duplicate | SQL | Fewer rows returned |
 | Business rules — discount tiers, credit scoring, status derivation, eligibility | C# Service | Row count unchanged; needs tests and a readable name |
-| Display formatting — date strings, name concatenation, currency, unit labels | C# Service or ViewModel | Row count unchanged; presentation is not the database's job |
+| Display formatting — date strings, name concatenation, currency, unit labels | ViewModel or view | Row count unchanged; presentation is not the database's job |
 | Reshaping rows already fetched — grouping a joined result into parent/child objects | C# Service | Row count unchanged; the query already ran |
 | Orchestration across repositories | C# Service | Crosses aggregate boundaries the query cannot see |
 
@@ -72,7 +72,7 @@ OFFSET @Skip ROWS FETCH NEXT @Take ROWS ONLY
 ```
 
 ```csharp
-// ✅ C#: rules and presentation, on the 20 rows the query returned
+// ✅ C# Service: rules, on the 20 rows the query returned
 foreach (var order in orders)
 {
     order.DiscountTier = GetDiscountTier(order.SubTotal);

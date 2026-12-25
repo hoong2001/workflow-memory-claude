@@ -216,6 +216,22 @@ config file exists (`Web.Test.config`, `App.Live.config`).
 | MVC ViewModels (UI-bound) | `[Name].Web/Models/` |
 | Api request / response models | `[Name].Api/Models/` (§2.4) |
 
+**Controller or Service?** Ask: must the rule still hold when a mobile app or a scheduled job does the same thing?
+Yes → Service. No, it is only about this page or this HTTP call → Controller.
+
+| Controller: translates | Service: decides |
+|---|---|
+| reads and trims the input | checks the input against the rules |
+| says who is acting (`User.Identity.Name`) | decides whether that user may do it |
+| calls the Service | owns the steps, their order and the transaction |
+| picks the view, the redirect or the status code; builds and formats the ViewModel | returns the result, or the reason for a refusal |
+
+- ✔ A rule the page shows by hiding or disabling something is checked again in the Service method that does the work: anybody
+  can send the request without the page.
+- ✔ An expected refusal (a rule not met, an input not valid) returns `OperationResult` (`UnitOfWork/Results/`, a `BaseResult`)
+  with the message and the field it belongs to; a method that also returns data uses a class derived from it. A system failure
+  throws (§4.1 **Error handling**). A bare `bool` or `null` that hides why the user was refused is neither.
+
 > Repository is split by Entity, never by entry point. The same `OrderRepository` may be used by Web, Api and ServBackend.
 
 ---

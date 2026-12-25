@@ -203,6 +203,8 @@ Any value that came from the server or the user is untrusted when it re-enters t
 ## Frontend Validation Rules
 
 Validate before every AJAX submission. Backend validation is the safety net, not the first line of defence.
+A check here, a hidden button or a missing option only helps the user: the Service checks the same rule again
+(`project-memory/stack-architecture.md` §3.1 **Controller or Service?**).
 
 ### Validation Order
 1. Required fields — block empty submission

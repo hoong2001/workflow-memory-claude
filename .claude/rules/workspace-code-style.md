@@ -46,6 +46,8 @@ Write the form a debugger steps through line by line:
   the result back instead. A SQL condition and its `param.Add` sit in the same block. A `bool` that
   switches behaviour through several layers becomes two plain methods, or the caller decides.
 - **Failure is an exception.** A method signals failure by throwing, never by returning a code or flag.
+  A refusal the user can act on (a rule not met, an input not valid) is no failure: it returns `OperationResult`
+  (`project-memory/stack-architecture.md` §3.1).
   A `try/catch` longer than a few lines moves into its own method, so the caller reads the happy path.
 - **Talk to direct collaborators only** (Law of Demeter). `order.Customer.Address.City` becomes a
   call that asks `order` for the city.
