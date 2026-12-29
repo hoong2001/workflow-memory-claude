@@ -46,7 +46,7 @@ requirement ──────────────┤                       
                                    ▼  last Tasks row ☑ (code-review is optional: you type it when you want one)
                           code-review  (Spec · Standards · Correctness, three isolated read-only
                                    │    reviewers → ## Review in the SAME plan; you pick the fixes,
-                                   │    each re-reviewed blind, two failed rounds → you decide)
+                                   │    re-reviewed blind; round 3 is the last → you decide)
                                    ▼
                           save-implementation  (wrap up: impl record + sync plan + refresh flow.md)
                                    │

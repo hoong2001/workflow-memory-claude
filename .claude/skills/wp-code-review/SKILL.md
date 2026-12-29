@@ -128,19 +128,22 @@ notifications before Step 4.
 
 ## Step 4 · Write the review into the plan
 
-Append `## Review` to the SAME plan file. A fresh run of this skill replaces the section; a
-finding marked `Won't fix` that comes back keeps its status and reason.
+Append `## Review` to the SAME plan file. The plan already has one:
+
+- a row is still `☐ Open` → resume it at the round its header names, in place of a new review;
+- every row is settled → this run is a new review at round 1: it replaces the section but carries
+  over each `Won't fix` row, matched as in Step 6, so Step 5 asks only about the others.
 
 ```markdown
 ## Review
 
-> Reviewed: YYYY-MM-DD · fixed point `<ref | pending | shelveset name | C<from>~C<to>>` · <N> files
+> Reviewed: YYYY-MM-DD · fixed point `<ref | pending | shelveset name | C<from>~C<to>>` · <N> files · round <N>/3
 
 ### Spec
 
-| # | Sev | Where | Finding — why | Fix | Status |
-|---|---|---|---|---|---|
-| S1 | 🔴 | `Path/File.cs:42` | ... | ... | ☐ Open |
+| # | Sev | Where | Finding — why | Fix | Seen | Status |
+|---|---|---|---|---|---|---|
+| S1 | 🔴 | `Path/File.cs:42` | ... | ... | R1 | ☐ Open |
 
 | Definition of Done / Done when | Verdict |
 |---|---|
@@ -155,16 +158,16 @@ finding marked `Won't fix` that comes back keeps its status and reason.
 (same table, rows C1, C2, …)
 ```
 
-Copy each reviewer's rows as returned, adding only `#` and `Status`: no merging and no re-ranking
-across axes. The Spec verdict table is copied whole; its `needs your test` lines are the user's
-retest list. An axis with no findings keeps its heading and the reviewer's one line.
+Copy each reviewer's rows as returned, adding only `#`, `Seen` and `Status`: no merging and no
+re-ranking across axes. `Seen` lists the rounds that reported the row (`R1, R3`; a row carried over
+from an earlier review starts with `earlier`). The Spec verdict table is copied whole; its
+`needs your test` lines are the user's retest list. An axis with no findings keeps its heading and the reviewer's one line.
 
 | Status | Set when |
 |---|---|
 | `☐ Open` | this step writes it; `☐ Open · round N failed` after a failed fix round (Step 6) |
-| `☑ Fixed` | the row passes the three gates of Step 6 — set by Claude for 🟡 / 💭, on the user's confirmation for 🔴 |
-| `Won't fix — <why>` | the user left the row unpicked (Step 5) or chose it at the round cap (Step 6) |
-| `⚠️ Needs you — tried: <what> · still: <what the reviewer says>` | the row failed two fix rounds and waits on the user (Step 6) |
+| `☑ Fixed` | the row passes the three gates of Step 6 — set by Claude for 🟡 / 💭, on the user's confirmation for 🔴; `☑ Fixed · not re-reviewed` after the final decision |
+| `Won't fix — <why>` | the user left the row unpicked (Step 5, or the final decision of Step 6), or its last fix failed a gate |
 
 Then the status header: `Building`, its `Detail`, today's `Updated` (`.claude/skills/_status-header.md`),
 and the `> **Resume:**` line — rewritten at every stop of Steps 5–7.
@@ -173,13 +176,16 @@ and the `> **Resume:**` line — rewritten at every stop of Steps 5–7.
 
 Ask through `AskUserQuestion`, `multiSelect: true`: which `☐ Open` rows to fix, every 🔴
 recommended. Each unpicked row becomes `Won't fix — <reason>`, the reason inferred (a nit, outside
-the plan's scope, a judgment call) and named in the reply so the user can correct it. Nothing
-picked → Step 7.
+the plan's scope, a judgment call) and named in the reply so the user can correct it. No row left
+`☐ Open` → Step 7.
 
-## Step 6 · Fix rounds
+## Step 6 · Fix and re-review — three rounds, then the final decision
 
-Before the first fix, copy each file a picked row will touch to `<scratch>/pre-fix/<path>` in the
-session's scratch or temp folder: the revert point when a fix makes things worse.
+Step 3's review is round 1. Each pass below is the next round, and **round 3 is the last review**.
+
+Before a row's first fix, copy each file it will touch to `<scratch>/pre-fix/<path>` in the
+session's scratch or temp folder, unless a copy is there already: the revert point when a fix makes
+things worse.
 
 One round, over the picked rows still open:
 
@@ -189,28 +195,44 @@ One round, over the picked rows still open:
 2. **Re-review blind** — rewrite the diff file for the same fixed point (Step 2), then re-run only
    the axes whose rows were fixed, with the Step 3 briefs unchanged. The previous findings stay
    out of every brief, so the reviewer judges the code afresh.
-3. **Match** each fixed row against the new report:
-   - the same file and the same rule reported again → the round **failed**;
-   - a new 🔴 inside a hunk this round touched → the round **failed**: the fix made it worse;
-   - neither → the row passes the review gate.
+3. **Match** every reported finding against the whole table, `Won't fix` rows included. The same
+   file and the same defect is the same row, whatever the wording or line number; add this round to
+   its `Seen`:
+   - a `Won't fix` row → 🔁 it keeps its status and reason, and stays unasked until the final
+     decision;
+   - a row fixed in this or an earlier round → 🔁 the fix **failed**: `☐ Open · round N failed`;
+   - no row → 🆕 a new row, `☐ Open`. A new 🔴 inside a hunk this round touched also **fails** the
+     row whose fix touched it: the fix made it worse.
 
-   A match Claude cannot call (same file, different wording) goes to the user as a question.
-   Every new row the re-review reports joins the table as `☐ Open` and goes through Step 5 once
-   this round closes.
+   A match Claude cannot call goes to the user as a question.
 4. **Gates** — a row is fixed when all three hold:
    1. build green, Decision check and Flow check clear;
-   2. the review gate above;
+   2. the re-review did not fail it;
    3. a behaviour finding (a Spec `needs your test` line, a Correctness logic error) passes the
       user's retest — a plain You now line, and the round waits for the report.
 5. **Close** — 🟡 and 💭 rows that pass → `☑ Fixed`. 🔴 rows that pass → listed with their
    evidence (build, re-review, retest) in one `AskUserQuestion`, `multiSelect: true`; each row the
-   user confirms → `☑ Fixed`; a row the user rejects counts as a failed round.
-6. **Round cap** — a row that has failed two rounds is fixed no further: it becomes
-   `⚠️ Needs you — tried: … · still: …`, and the user picks through `AskUserQuestion` — revert the
-   row's fix and mark `Won't fix — <why>` · keep the current code and mark `Won't fix — <why>`. A
-   direction typed in "Other" buys one more round. A revert copies
-   the row's files back from `pre-fix/`; a file a later row's fix also touched → ask before
-   overwriting it.
+   user confirms → `☑ Fixed`; a row the user rejects → `☐ Open · round N failed`.
+6. **Go on** — no `☐ Open` row left → Step 7. After round 2 → the 🆕 rows go through Step 5, then
+   round 3 takes the picked and the failed rows. After round 3 → the final decision.
+
+**Final decision** — the last time any row is asked, through `AskUserQuestion`, `multiSelect: true`:
+fix it, or leave it for good. It lists every `☐ Open` row, plus every `Won't fix` row round 3
+reported again. Each option opens with its mark, and its description says what the user needs to
+decide:
+
+| Mark | Row | Description carries |
+|---|---|---|
+| `🆕 New in round 3` | first reported in round 3 | the finding and its fix |
+| `🔁 Asked in round N` | in the table before round 3; `N` = the first round in `Seen` (`earlier` → `🔁 Asked in an earlier review`) | the earlier `Won't fix` reason, or what was tried and what the reviewer still says |
+
+- Unpicked → `Won't fix — <why>`; a row that already had a reason keeps it.
+- Picked → one last fix, closed by gates 1 and 3 alone → `☑ Fixed · not re-reviewed`. A fix that
+  fails a gate → the user picks through `AskUserQuestion`: revert it, or keep the current code;
+  either way `Won't fix — <why>`.
+
+A revert copies the row's files back from `pre-fix/`; a file another row's fix also touched → ask
+before overwriting it.
 
 **Done when** every row is `☑ Fixed` or `Won't fix — <why>`.
 
@@ -218,8 +240,8 @@ One round, over the picked rows still open:
 
 **Handoff** in `.claude/skills/_shared-conventions.md`:
 
-- **Done** — the plan path, with the count per status (`☑ 4 · Won't fix 2`) and the rounds run.
-- **Attention** — each 🔴 that ended `Won't fix`, one leaf, by its `#`.
+- **Done** — the plan path, with the count per status (`☑ 4 · Won't fix 2`) and the rounds run (`round 3/3`).
+- **Attention** — each 🔴 that ended `Won't fix` or `☑ Fixed · not re-reviewed`, one leaf, by its `#`.
 - **You now** — `nothing` once every row is settled; a stop inside Step 6 names the retest or the
   question it waits on.
 - **Next** — type `/wp-module-save-implementation`: its impl record carries every `Won't fix` row
