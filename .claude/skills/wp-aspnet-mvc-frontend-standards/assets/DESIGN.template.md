@@ -19,7 +19,7 @@
 | Setting | Value | Why |
 |---|---|---|
 | Who uses it | `<e.g. warehouse supervisors on 1366×768 office PCs>` | Density and font size follow from this |
-| Density | `<comfortable \| compact>` | Compact → `.table-condensed`, `.btn-sm` toolbars |
+| Density | `<compact \| comfortable>` | Compact is the default: `.table-condensed`, `.btn-sm` toolbars. Comfortable drops `.table-condensed` |
 | Look | `<standard \| quiet>` | **standard** — AdminLTE's frame: coloured skin header, boxes with a coloured top border and a faint shadow. **quiet** — a white header and light sidebar (`skin-black-light`), flat boxes ringed by a 1px grey line, and `primary` as the one colour in the frame; the preview's `QUIET LOOK` block joins the theme stylesheet (§6) |
 | AdminLTE skin | `<skin-blue>` for standard, `skin-black-light` for quiet (class on `<body>`) | Sidebar and header colours. The starter theme recolours the `skin-blue` header only; another coloured skin needs its own header rules, measured the same way |
 | Layout options | `<fixed \| sidebar-mini \| layout-boxed>` (classes on `<body>`) | |
@@ -89,7 +89,8 @@ Status words used on screens, with their token (one status, one colour, on every
 | Secondary button | `.btn-default` |
 | Toolbar buttons | `<.btn-sm>` |
 | Box style | `<.box.box-primary \| .box.box-solid>` |
-| Tables | `.table.table-bordered.table-hover`, DataTables `pageLength: <25>` |
+| Tables | `<.table.table-condensed.table-bordered.table-hover>`, DataTables `pageLength: <25>` |
+| Table row buttons | `.btn-sm`; 26px high in a compact table, by the rule in `ui-ux-standards.md` §4 copied into the theme stylesheet |
 | Empty table text | `<No records yet>` / filtered: `<No records match these filters>` |
 | Toast position | `<toast-top-right>` |
 | Confirm dialog | Bootstrap modal, title `<Confirm>`, safe button focused first |

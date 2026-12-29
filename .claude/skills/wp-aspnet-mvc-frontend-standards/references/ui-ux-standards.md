@@ -91,7 +91,8 @@ never show.
   `[H 5]` `[H 3]`
 - **Target size:** `.btn-xs` renders 22px high (12px × 1.5 line-height + 2px padding + 2px border)
   `[M]` — below 24px `[W 2.5.8]`. Every button is `.btn-sm` (30px) or larger, table row actions
-  included.
+  included. One exception: in a compact table (`.table-condensed`) a row button is 26px `[M]`, by this
+  rule in the theme stylesheet: `.table-condensed > tbody > tr > td .btn-sm { padding: 3px 10px; }`.
 - Actions are `<button>` or `<a href>` elements — never a clickable `div` or `span`. `[W 2.1.1]`
   `[W 4.1.2]`
 
