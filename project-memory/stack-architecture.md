@@ -50,6 +50,7 @@
 | Newtonsoft.Json | 12.0.3 | JSON serialization / deserialization | |
 | MSTest (TestFramework + TestAdapter) | 1.3.2 | Unit tests | `[Name].UnitTest` only |
 | NDbfReader / NDbfReaderEx | 2.4.0 / 1.4.1.1 | DBF file reading | |
+| DevExpress Reports | 18.1 | Report pages (licensed) | Optional; `.aspx` report pages only (§2.1) |
 
 ### 1.2 Frontend
 
@@ -100,6 +101,10 @@ The solution follows a classic layered architecture. Each project maps to exactl
 
 > **WCF in `[Name].Api`.** A new endpoint uses Web API 2.2. WCF is allowed only to keep an existing
 > SOAP contract whose callers cannot change; its service class routes to a Service like a controller.
+
+> **`.aspx` in `[Name].Web`.** Every page is an MVC view, with one exception: a DevExpress report keeps its `.aspx` page, because the
+> designer shows the result while designing. The page and its `XtraReport` class are Presentation: the code-behind reads the
+> parameters, calls a Service and binds Result objects; the report holds no SQL and no connection. Its guards: §4.1.
 
 ### 2.2 Dependency Direction
 
@@ -161,6 +166,7 @@ Dapper query results are wrapped in Result classes. There are no separate DTO or
 │   ├── Controllers/               ← MVC controllers
 │   ├── Views/                     ← Razor views
 │   ├── Models/                    ← ViewModels (Web-only, not shared)
+│   ├── Reports/                   ← DevExpress .aspx report pages (§2.1), only when there are any
 │   ├── Scripts/                   ← JavaScript files
 │   ├── Content/                   ← CSS, images
 │   ├── Filters/                   ← MVC filters: AuthorizeMenuAttribute, layout data (§4.1)
@@ -292,6 +298,10 @@ base controller, never `Session`.
   `HttpAntiForgeryException` with the same form and a new token, logged as `Warn`.
 - ✔ Unit tests: `[Authorize]` is registered in both places; the list of open actions is exact; every other action carries
   `[AuthorizeMenu]`.
+- ✔ MVC filters never run for an `.aspx` report page, so it has its own guards: `Web.config` refuses a visitor who is not signed in
+  (`<location path="Reports">` with `<deny users="?" />`), and every report page inherits one `ReportPage`, which asks the same Service
+  as `[AuthorizeMenu]` before the page loads. A unit test finds a page without that base class. The Service checks each
+  query-string value again.
 - ✘ A sign-in or rights check in a base controller: a new controller that forgets it is open to everybody. A base controller
   may hold helper methods only.
 
