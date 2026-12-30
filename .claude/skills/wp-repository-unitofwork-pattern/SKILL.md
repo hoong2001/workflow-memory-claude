@@ -20,7 +20,8 @@ this skill adds:
 
 **Done when** every Repository method this task writes or changes passes each value through
 `DynamicParameters` with an explicit `DbType` (`AnsiString` for `varchar`), passes `_transaction`,
-keeps its SQL text one `{UPPER_SNAKE}` template filled by `sql.Replace`, maps its rows to a Result class, and every multi-step mutation runs in one UnitOfWork with
+keeps its SQL text one `{UPPER_SNAKE}` template filled by `sql.Replace`, maps its rows to a Result class, opens its name with
+a **Method Naming** verb, and every multi-step mutation runs in one UnitOfWork with
 `Commit()` / `Rollback()`.
 
 > This skill owns the C# around the query. What the query does, and how readable it is, belongs
@@ -92,8 +93,8 @@ using (var uow = new UnitOfWork(_connectionString))
 {
     try
     {
-        uow.ProductRepo.Insert(product);
-        uow.StockRepo.Update(stock);
+        uow.ProductRepo.Add(product);
+        uow.StockRepo.Change(stock);
 
         uow.Commit();
     }
@@ -128,7 +129,7 @@ public abstract class BaseRepository
 ## Result Classes
 
 Result classes (`Results/`, inheriting `BaseResult` — `project-memory/stack-architecture.md` §2.3–2.4) carry
-data both ways: output, and input — `Insert(ProductResult model)`, and one criteria Result such as
+data both ways: output, and input — `Add(ProductResult model)`, and one criteria Result such as
 `ProductSearchResult` for a multi-criteria method, never a long parameter list. A single-key
 lookup takes the primitive (`GetById(long id)`).
 
@@ -162,6 +163,26 @@ p.Add("@CreatedDate", date, DbType.DateTime);
 
 ---
 
+## Method Naming — CRUD verb first
+
+The SQL statement the method runs fixes its verb, so a name alone says whether it reads or writes:
+
+| SQL | Verb | Examples |
+|---|---|---|
+| `SELECT` rows | `Get` | `GetById`, `GetAll`, `GetByCustomer`, `GetWithItemsByCustomer` |
+| `SELECT` by a criteria Result | `Search` | `Search(ProductSearchResult criteria)` |
+| `SELECT` a number or a yes/no | `Count`, `Exists` | `CountByStatus`, `ExistsByCode` |
+| `INSERT` | `Add` | `Add` |
+| `UPDATE` | `Change` | `Change`, `ChangeStatus`; a soft delete too: `ChangeIsActive` |
+| `DELETE` | `Delete` | `Delete`, `DeleteByOrder` |
+
+- After the verb comes what narrows it (`ById`, `Status`). The class already names the entity: `OrderRepo.GetById`,
+  `OrderRepo.Add`.
+- A business action (`SaveOrder`, `ApproveOrder`) is a Service method; it calls the CRUD methods and owns the choice
+  between `Add` and `Change`.
+
+---
+
 ## Repository Class — Full CRUD Example
 
 ```csharp
@@ -192,8 +213,8 @@ public class ProductRepository : BaseRepository
         return products;
     }
 
-    // Insert — returns new ID
-    public long Insert(ProductResult model)
+    // Add — returns new ID
+    public long Add(ProductResult model)
     {
         var p = new DynamicParameters();
         p.Add("@ProductName", model.ProductName, DbType.String);
@@ -207,8 +228,8 @@ public class ProductRepository : BaseRepository
         return newId;
     }
 
-    // Update
-    public bool Update(ProductResult model)
+    // Change
+    public bool Change(ProductResult model)
     {
         var p = new DynamicParameters();
         p.Add("@ProductID", model.ProductId, DbType.Int64);

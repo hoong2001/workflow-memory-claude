@@ -198,7 +198,7 @@ Plan already exists → write the rows into its table (merge with what is there;
 | File / object | New or Modified | What changes |
 |---|---|---|
 | `path/File.ext : Method()` | Modified | [what to add/change here] |
-| `StockRepository.Insert()` | Modified | no edit — inherits the new column from `BaseRepository.BuildColumns()` (ServBackend); confirm intended |
+| `StockRepository.Add()` | Modified | no edit — inherits the new column from `BaseRepository.BuildColumns()` (ServBackend); confirm intended |
 ```
 
 ## Save Workflow

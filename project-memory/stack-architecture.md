@@ -331,6 +331,7 @@ base controller, never `Session`.
 |------|-----------|---------|
 | Classes | PascalCase, noun | `ProductRepository`, `OrderService` |
 | Methods | PascalCase, verb | `GetCustomerById`, `SaveOrder` |
+| Repository methods | Verb fixed by the SQL it runs (`Get`, `Add`, `Change`, `Delete` …), no entity name — **`wp-repository-unitofwork-pattern`** skill, Method Naming | `GetById`, `Add`, `ChangeStatus` |
 | Parameters / Variables | camelCase | `customerId`, `orderItems` |
 | Private fields | `_camelCase` | `_unitOfWork`, `_connectionString` |
 | Constants | UPPER_SNAKE_CASE | `MAX_RETRY_COUNT` |
