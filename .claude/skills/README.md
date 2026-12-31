@@ -58,7 +58,7 @@ requirement ──────────────┤                       
 `system-spec-discuss` (only if no spec exists yet) → `system-overview-spec-generator` (first bootstrap, or an expansion re-run that grows the overview in place) → each module through the main flow.
 
 **A running system taken over with only its source code** has its own upstream:
-`system-reverse-spec` (evidence inventory, run-safety check, spec) → `system-overview-spec-generator` (takeover mode) → `code-trace-flow` on the module to change first.
+`system-reverse-spec` (evidence file, run-safety check, spec) → `system-overview-spec-generator` (takeover mode) → `code-trace-flow` on the module to change first.
 
 **An existing system to bring under the template's rules** has one more:
 `system-conformance-scan` (deviation report, Current mode) → `system-conformance-plan` (ordered refactor batches, each with a before/after safety net) → each batch through the main flow, `code-trace-flow` first when its module has no docs.

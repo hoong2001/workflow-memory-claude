@@ -1,6 +1,6 @@
 ---
 name: wp-system-reverse-spec
-description: Reverse-engineer a system you took over with only its source code → evidence inventory + run-safety check + whole-system spec.
+description: Reverse-engineer a system you took over with only its source code → evidence file + run-safety check + whole-system spec.
 disable-model-invocation: true
 ---
 
@@ -11,8 +11,11 @@ This skill reads the source and writes two files to `project-memory/overview/ref
 
 | File | Holds |
 |---|---|
-| `inventory-<date>-<slug>.md` | the evidence, each row with its `file:line`; how to run the system without touching production; what the source cannot answer |
-| `spec-<date>-<slug>.md` | the system's WHAT, in the format of `.claude/skills/_system-spec-template.md`, each statement citing inventory rows |
+| `evidence-<date>-<slug>.md` | the evidence, each row with its `file:line`; how to run the system without touching production; what the source cannot answer |
+| `spec-<date>-<slug>.md` | the system's WHAT, in the format of `.claude/skills/_system-spec-template.md`, each statement citing evidence rows |
+
+The first is **the evidence file** below. A run older than template 23.13.0 named it `inventory-*.md`:
+read, resume and update that file under the name it has, since its spec cites it.
 
 `/wp-system-overview-spec-generator` then turns the spec into the overview and the modules.
 
@@ -21,7 +24,7 @@ This skill reads the source and writes two files to `project-memory/overview/ref
 Source code proves **what** a system does, and only suggests **why** and **for whom**. Every
 statement in both files carries one mark:
 
-- **observed** — read in the source; cites `file:line` (inventory) or an inventory row (spec).
+- **observed** — read in the source; cites `file:line` (evidence file) or an evidence row (spec).
 - **inferred** — a conclusion; names the rows it rests on.
 - **unknown** — names who or what would settle it.
 - **confirmed** — a person said so; names who and the date. Only Step 5 and Step 7 give this mark.
@@ -36,12 +39,12 @@ run: until Step 2 is done nobody knows what they write to. The compile in Step 3
 
 - `project-memory/overview/system-overview-spec.md` already filled → this system has been mapped;
   say so and ask whether to redo it.
-- An `inventory-*.md` whose **For a person to fill** table holds an answer not yet `folded in`, or the
+- An evidence file whose **For a person to fill** table holds an answer not yet `folded in`, or the
   user brings answers in chat → go to Step 7.
-- An `inventory-*.md` with a `not yet` row in its Sweep table → resume at that row.
+- An evidence file with a `not yet` row in its Sweep table → resume at that row. A Step 1 source its Sweep table does not list counts as `not yet`.
 - `project-memory/stack-architecture.md` §0 says `greenfield` → a taken-over system is not: carry on,
   and name `/wp-system-conformance-scan` in the handoff's Next. Stack deviations belong to that
-  scan's report; the inventory carries none.
+  scan's report; the evidence file carries none.
 - Module documents already cover part of the system → finish Steps 1–4 without them, then compare: what
   they know and the sweep missed becomes a row citing the document; where the two disagree, the code
   wins and the stale document is named in the handoff.
@@ -50,7 +53,7 @@ run: until Step 2 is done nobody knows what they write to. The compile in Step 3
 
 ## Step 1 · Sweep the source
 
-Create the inventory from the template below, then sweep one source at a time, saving its rows before
+Create the evidence file from the template below, then sweep one source at a time, saving its rows before
 the next. Locate with CodeGraph when the repo root holds `.codegraph/`, else `rg`; open the file
 behind every row.
 
@@ -58,19 +61,20 @@ behind every row.
 |---|---|---|
 | Programs | the solution and project files: output type, references | what is deployed — website, API, service, desktop program, console job |
 | Entry points | routes, controllers, pages, forms, `Main`, timers, service starts, queue consumers, file watchers | everything that can start work |
+| Schedules | the **Schedule search** below | what runs with nobody at the screen, and how often |
 | Screens | menus, page titles, report headings, button labels, validation messages | the users' own words for the features |
 | Roles | login code, role and permission checks, menu filters | who uses it, and who may do what |
 | Data | SQL text, table mappings, `.sql` files, stored-procedure names | the entities, and which program creates, reads, updates or deletes each |
 | Database logic | triggers, views, stored procedures, functions and SQL Agent jobs: `.sql` files, else the database catalog | data changes that no program in the source makes |
 | Status values | constants, enums, literals compared with a status column | the business process: what moves a record from one state to the next |
-| Outside world | HTTP clients, web-service references, FTP, mail, linked servers, other databases; endpoints that other systems call | each external API and system: which way the call goes, what is sent, what comes back |
+| Outside world | HTTP clients, web-service references, FTP, mail, linked servers, other databases; network paths and exchange folders (**Outside or not** below); endpoints that other systems call | each external API and system: which way the call goes, what is sent, what comes back |
 | Files | `System.IO` calls, streams, upload objects, and every file library the projects reference (Excel, DBF, CSV, PDF, report engines) | each file read, produced, moved or deleted, and where its path comes from |
 | Configuration | every config file and its per-environment variants; keys read in code and absent from the config | the environments, and what must exist for it to run |
 | Machine | references outside the package manager, COM and Office interop, ODBC / OLE DB providers, report runtimes, the platform target (32/64-bit), install and scheduler scripts, accounts the programs run under | what a machine must have before any of it works |
 | Fixed values | literals compared with a user, department, customer or company code; dates in conditions; certificate, licence and key files | rules made for one person or place, and what stops working on a date |
 | History | version-control log, change comments, the newest file dates | what changed most and most recently, and the names of past maintainers |
 
-- **Labels stay verbatim** in the inventory, in the language of the screen, with an English gloss:
+- **Labels stay verbatim** in the evidence file, in the language of the screen, with an English gloss:
   they are the best evidence of purpose.
 - **An entry point with no caller in the source** is recorded as `no caller found`. An outside
   system, a bookmark or a scheduler may still call it; whether it is dead is a Step 5 question.
@@ -82,6 +86,32 @@ behind every row.
   back to each part.
 - **Each API and file row says what the code does on failure and on a rerun**: the call times out, the
   file is missing or half-written, the same file is imported twice. An empty `catch` is a finding.
+- **Outside or not** — ask who is at the other end. Anyone but this system's own programs, its own
+  database and its users → an Outside world row. A path is judged the same way, after it is followed back
+  to its config key, database value or literal:
+  - a network path (`\\host\share`, a mapped drive, `net use`, `WNetAddConnection`) → an Outside world
+    row naming the host and share, even when the other end turns out to be our own second server;
+  - a local folder where a file arrives that no program here writes, or leaves with no program here
+    reading it and no user downloading it → an exchange folder: an Outside world row, the other side
+    `unknown` until someone names it (a **For a person to fill** row);
+  - the program's own folder (`MapPath`, temp, logs, a download just produced) → a Files row only.
+
+  An Outside world path keeps its Files rows too: the first says who, the second says which file.
+- **Schedule search** — search every file type, `*.Designer.*` and the config files included, package and
+  build folders left out, for each line:
+  - timers: `Timers.Timer`, `Threading.Timer`, `DispatcherTimer`, `Forms.Timer`, a bare `New Timer`, and the
+    handlers, which name the work: `Elapsed`, `Tick`;
+  - loops that wait: `Thread.Sleep`, `Task.Delay`, `WAITFOR DELAY`;
+  - scheduler libraries: `Quartz`, `Hangfire`, `FluentScheduler`, a cron expression;
+  - background work: `ServiceBase`, `FileSystemWatcher`, `QueueBackgroundWorkItem`, a thread started in
+    `Application_Start`;
+  - outside schedulers: `schtasks`, `Win32.TaskScheduler`, an exported task `.xml`, a `.bat` / `.cmd` /
+    `.ps1` that starts a program, `sp_add_job`;
+  - settings: a config key or a table column named like `interval`, `schedule`, `cron`, `runtime`, `timer`.
+
+  Each hit is followed to its interval or time of day, and to whether it is switched on: a timer that is
+  declared and never started is recorded as such. The Sweep row gives the files hit per line, zeros
+  included. A wait inside a retry or a screen's own timer goes on the **Not batch jobs** line.
 - **A batch job** is work that a timer or scheduler starts with no user present: an in-code timer, a
   Windows service worker, a console program an outside scheduler runs, or a SQL Agent job. Each gets one
   **Batch jobs** row that cites the rows holding its evidence (E, P, L, D, B), so every fact stays in one
@@ -98,7 +128,7 @@ behind every row.
 - **A hard-coded credential** is recorded by `file:line` alone, as a fixed value to rotate.
 
 Done when every source in the table reads `swept`, `none found` or `blocked — <why>` in
-the Sweep table, and every timer, service worker and console program is a **Batch jobs** row or sits on
+the Sweep table, and every file the Schedule search hit, service worker and console program is a **Batch jobs** row or sits on
 its **Not batch jobs** line with a reason.
 
 ## Step 2 · Run safety — what starting it would touch
@@ -116,7 +146,7 @@ Order the list by trigger, application start first: those fire before anyone cli
 first-run steps: tools and versions, the Machine rows, packages to restore, the database and folders it needs, the keys
 to change, the project to start, the first screen expected.
 
-Done when every Outside world, Files, Data-write and timer row of the inventory is either in the list or
+Done when every Outside world, Files, Data-write and timer row of the evidence file is either in the list or
 marked `no outward effect`. The verdict opens the section: **Safe to run as is** / **Change these
 keys first** / **Do not run** — the last when any effect that fires at start points at another
 machine and has no key, or its target is `unknown`.
@@ -158,7 +188,7 @@ purpose, the capabilities or the run-safety verdict to the user through the **Qu
 evidence, and "I don't know" always among the options. "I don't know" keeps the mark
 and sends the question to the table below, for someone else.
 
-Everything still open goes to the inventory's **For a person to fill** table, most consequential first, so that a
+Everything still open goes to the evidence file's **For a person to fill** table, most consequential first, so that a
 person who has never seen the code can answer each row: the question in plain words, the best guess
 with its reason (or `no basis to guess`), and an empty Answer. It takes every `unknown`, plus every
 `inferred` statement of the spec's Purpose, Actors, Scope and Capabilities as "is this right?".
@@ -177,7 +207,7 @@ program run by hand moves to the **Not batch jobs** line.
 Fill a copy of `.claude/skills/_system-spec-template.md`, with these differences:
 
 - Each statement ends with its mark and rows: `(observed — E4, D2)`, `(inferred — S1, S7)`. File paths stay in
-  the inventory.
+  the evidence file.
 - **9.1 Context** — a Mermaid `flowchart` (**Diagrams** in `.claude/rules/workspace-doc-writing-style.md`):
   the system as one box, every Actor of Step 4 and every Outside world row around it, each edge
   labelled with what crosses it and which way. Below it, one line of marks and rows:
@@ -194,7 +224,7 @@ Handoff (**Handoff** in `.claude/skills/_shared-conventions.md`): Done = the two
 observed / inferred / unknown, the build result. Attention = the run-safety verdict when it is not
 "Safe to run as is", an incomplete source, every `unplaced` entry point, the most
 serious Findings. You now = fill the
-Answer column of `<inventory path>` → **For a person to fill** (N rows), or pass it to whoever knows;
+Answer column of `<evidence path>` → **For a person to fill** (N rows), or pass it to whoever knows;
 a few rows are enough, and the top three are quoted in the reply. Next = type
 `/wp-system-reverse-spec` again to fold the answers in, or go straight to
 `/wp-system-overview-spec-generator @<spec path>` when nobody can answer: the gaps stay marked.
@@ -216,12 +246,12 @@ For every answered row not yet `folded in`:
 Set the row's State to `folded in`. Done when no answered row is left; close with the Step 6 handoff,
 its counts now including `confirmed`.
 
-## Inventory template
+## Evidence file template
 
 Row ids are stable: a letter per section and a number, never reused, since the spec cites them.
 
 ```markdown
-# System Inventory — <System Name>
+# System Evidence — <System Name>
 
 > Read from source on YYYY-MM-DD · version: <commit, changeset or "no version control"> · spec: `<spec file>`
 

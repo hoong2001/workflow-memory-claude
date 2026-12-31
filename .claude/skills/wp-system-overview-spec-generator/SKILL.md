@@ -36,18 +36,18 @@ Three run modes, same procedure:
 - **Expansion re-run** — the system is live and a new expansion spec arrives. The overview is
   updated **in place** (§4/§5 grow; it stays ONE file per system).
 - **Takeover** — the spec came from `/wp-system-reverse-spec` (its statements carry `observed` /
-  `inferred` / `unknown` / `confirmed`, and an `inventory-*.md` sits beside it). A first bootstrap over code that
+  `inferred` / `unknown` / `confirmed`, and an `evidence-*.md` (older runs: `inventory-*.md`) sits beside it). A first bootstrap over code that
   already exists, with these differences:
   - Step 3: `unknown` is an answer, already asked once → write `(TBD — <who or what settles it>)` and
     continue. An `inferred` statement keeps that word in the overview; `observed` and `confirmed` ones drop the mark.
   - Step 4: the conformance scan has settled the stack → Step 6 (a) reports its outcome and the
     **Current mode** in place of the two lists.
-  - Step 7: a module's `MODULE.md` gets the spec line plus `Entry points: <inventory path> — rows
+  - Step 7: a module's `MODULE.md` gets the spec line plus `Entry points: <evidence path> — rows
     <E…>`; Local conventions stay empty until work first touches the module
     (`project-memory/stack-architecture.md` §0). Each definition in `references/schema-<date>-<slug>/`
     moves to the `schema/` of the module that owns the object; one with no single owner stays.
   - Step 8: Next = `/wp-module-code-trace-flow` on the module the user must change first, starting
-    from its inventory rows.
+    from its evidence rows.
 
 ### Step 1 — Load the skeleton
 First bootstrap or takeover → read `assets/system-overview-spec.template.md`. Expansion re-run → read the live
