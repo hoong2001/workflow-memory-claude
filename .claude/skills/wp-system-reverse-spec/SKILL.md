@@ -1,18 +1,19 @@
 ---
 name: wp-system-reverse-spec
-description: Reverse-engineer a system you took over with only its source code → evidence file + run-safety check + whole-system spec.
+description: Reverse-engineer a system you took over with only its source code → evidence file + run-safety check + whole-system spec + management summary.
 disable-model-invocation: true
 ---
 
 # System Reverse Spec — from source code to a spec
 
 The user has taken over a running system and holds its source code, often with nobody left to ask.
-This skill reads the source and writes two files to `project-memory/overview/references/`:
+This skill reads the source and writes three files to `project-memory/overview/references/`:
 
 | File | Holds |
 |---|---|
 | `evidence-<date>-<slug>.md` | the evidence, each row with its `file:line`; how to run the system without touching production; what the source cannot answer |
 | `spec-<date>-<slug>.md` | the system's WHAT, in the format of `.claude/skills/_system-spec-template.md`, each statement citing evidence rows |
+| `summary-<date>-<slug>.md` | one to two pages for a manager or PM with no technical background: what it is, its functions ranked by importance, the main risks, the decisions needed |
 
 The first is **the evidence file** below. A run older than template 23.13.0 named it `inventory-*.md`:
 read, resume and update that file under the name it has, since its spec cites it.
@@ -198,11 +199,14 @@ daily, the server administrator, the production server itself.
 One question is always in the table, since no source can show it: **which other systems read or write
 this database directly?** The logins and permissions on the live database settle it.
 
+Two more are always there, since importance is a person's call: are the function priorities of the summary
+right, and who owns each function? How long may the system be down before the business is hurt?
+
 Each batch job whose **Started by** is `unknown` adds one more: who starts it, at what time and on which
 server, or is it run by hand? The server administrator, or the job list of its scheduler, settles it; a
 program run by hand moves to the **Not batch jobs** line.
 
-## Step 6 · Write the spec and hand off
+## Step 6 · Write the spec and the summary, and hand off
 
 Fill a copy of `.claude/skills/_system-spec-template.md`, with these differences:
 
@@ -220,7 +224,23 @@ Fill a copy of `.claude/skills/_system-spec-template.md`, with these differences
 - **Implementation Decisions** — choices visible in the code, each with its reason `unknown` unless
   recorded somewhere; then the Findings, one line each, as possible defects.
 
-Handoff (**Handoff** in `.claude/skills/_shared-conventions.md`): Done = the two paths, the counts of
+Then fill a copy of `assets/management-summary.template.md` from the finished spec. Its reader knows the
+business and no code:
+
+- **Plain business English**: what a person can do or cannot do. Marks, row ids, table names, file names and
+  technical terms stay in the spec; certainty goes in the **How sure** column in words.
+- **Functions** — every capability of the spec, once, ranked by what happens when it stops: how many people
+  and systems wait for it, and whether there is another way. **Why this priority** states that reason.
+  Usage volume is not in the source, so each priority is a proposal.
+- **Importance and risk are ranked apart**: a minor function can carry the worst risk, and its row in
+  section 2 then points at section 3.
+- **Risks** — at most 5, grouped from the Findings by what they do to the business. Say what could happen,
+  never how to do it: this file travels further than the spec.
+- **Decisions** — at most 5 rows of **For a person to fill**, those a manager or an owner can answer.
+
+Done when every capability has one row, and a reader can act on each line without opening the spec.
+
+Handoff (**Handoff** in `.claude/skills/_shared-conventions.md`): Done = the three paths, the counts of
 observed / inferred / unknown, the build result. Attention = the run-safety verdict when it is not
 "Safe to run as is", an incomplete source, every `unplaced` entry point, the most
 serious Findings. You now = fill the
@@ -235,7 +255,8 @@ For every answered row not yet `folded in`:
 
 - **It settles the statement** → rewrite it in the spec, marked `(confirmed — <who>, <date>)`, along
   with every other statement that rested on the old reading; an answer that changes an actor or an
-  outside system redraws the 9.1 diagram. A blank or "I don't know" keeps its mark.
+  outside system redraws the 9.1 diagram. The summary follows: a confirmed priority or owner replaces the
+  proposal, an answered question leaves its section 4. A blank or "I don't know" keeps its mark.
 - **It contradicts the code** → keep both: the code says what the system does, the person says what
   it should do. Record the difference in the spec's Implementation Decisions as a possible defect.
 - **It opens a new lead** (a program, a job, a system the sweep missed) → sweep that source again, then

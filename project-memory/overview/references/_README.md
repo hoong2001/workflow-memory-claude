@@ -15,6 +15,8 @@ architecture diagrams, domain docs, external standards, vendor specs, whole-syst
 - **The system evidence** — `evidence-<YYYY-MM-DD>-<slug>.md` (older runs: `inventory-*.md`), written by `/wp-system-reverse-spec`:
   the source evidence (`file:line`) behind that spec, how to run the system safely, and the
   **For a person to fill** table. Write answers there, then run the skill again to fold them in.
+- **The management summary** — `summary-<YYYY-MM-DD>-<slug>.md`, written by the same skill: one to two pages in
+  plain business English, with the system's functions ranked by importance.
 - Module-specific references go in that module's `project-memory/modules/<name>/references/` instead.
 - Files several modules share but none owns go in `project-memory/docs/`.
 
